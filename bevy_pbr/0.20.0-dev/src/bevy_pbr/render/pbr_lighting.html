@@ -6389,415 +6389,451 @@
             id="1049"
             class="line-number line-number-digits-4"
             data-nosnippet
-        >1049</a>
+        >1049</a>    <span class="syntax-keyword syntax-keyword-control syntax-keyword-control-conditional">if</span> <span class="syntax-variable">range_falloff</span> <span class="syntax-operator">&lt;=</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">0.0</span> <span class="syntax-punctuation syntax-punctuation-bracket">{</span>
 <a
             href="#1050"
             id="1050"
             class="line-number line-number-digits-4"
             data-nosnippet
-        >1050</a>    <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">light_normal</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">cross</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-operator">*</span><span class="syntax-variable">light</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">up</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-operator">*</span><span class="syntax-variable">light</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">right</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >1050</a>        <span class="syntax-keyword syntax-keyword-control syntax-keyword-control-return">return</span> <span class="syntax-function syntax-function-call">vec3</span><span class="syntax-punctuation">&lt;<span class="syntax-variable">f32</span>&gt;</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">0.0</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#1051"
             id="1051"
             class="line-number line-number-digits-4"
             data-nosnippet
-        >1051</a>    <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">hw</span> <span class="syntax-operator">=</span> <span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-operator">*</span><span class="syntax-variable">light</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">right</span> <span class="syntax-operator">*</span> <span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-operator">*</span><span class="syntax-variable">light</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">width</span>  <span class="syntax-operator">*</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">0.5</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >1051</a>    <span class="syntax-punctuation syntax-punctuation-bracket">}</span>
 <a
             href="#1052"
             id="1052"
             class="line-number line-number-digits-4"
             data-nosnippet
-        >1052</a>    <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">hh</span> <span class="syntax-operator">=</span> <span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-operator">*</span><span class="syntax-variable">light</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">up</span> <span class="syntax-operator">*</span> <span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-operator">*</span><span class="syntax-variable">light</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">height</span> <span class="syntax-operator">*</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">0.5</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >1052</a>
 <a
             href="#1053"
             id="1053"
             class="line-number line-number-digits-4"
             data-nosnippet
-        >1053</a>    <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">var</span> <span class="syntax-variable">corners</span><span class="syntax-punctuation syntax-punctuation-delimiter">:</span> <span class="syntax-type">array</span><span class="syntax-punctuation">&lt;<span class="syntax-type">vec3</span><span class="syntax-punctuation">&lt;<span class="syntax-type">f32</span>&gt;</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-integer">4</span>&gt;</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >1053</a>    <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">light_normal</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">cross</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-operator">*</span><span class="syntax-variable">light</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">up</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-operator">*</span><span class="syntax-variable">light</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">right</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#1054"
             id="1054"
             class="line-number line-number-digits-4"
             data-nosnippet
-        >1054</a>    <span class="syntax-variable">corners</span><span class="syntax-punctuation syntax-punctuation-bracket">[</span><span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-integer">0</span><span class="syntax-punctuation syntax-punctuation-bracket">]</span> <span class="syntax-operator">=</span> <span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-operator">*</span><span class="syntax-variable">light</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">position</span> <span class="syntax-operator">+</span> <span class="syntax-variable">hw</span> <span class="syntax-operator">-</span> <span class="syntax-variable">hh</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >1054</a>    <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">hw</span> <span class="syntax-operator">=</span> <span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-operator">*</span><span class="syntax-variable">light</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">right</span> <span class="syntax-operator">*</span> <span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-operator">*</span><span class="syntax-variable">light</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">width</span>  <span class="syntax-operator">*</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">0.5</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#1055"
             id="1055"
             class="line-number line-number-digits-4"
             data-nosnippet
-        >1055</a>    <span class="syntax-variable">corners</span><span class="syntax-punctuation syntax-punctuation-bracket">[</span><span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-integer">1</span><span class="syntax-punctuation syntax-punctuation-bracket">]</span> <span class="syntax-operator">=</span> <span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-operator">*</span><span class="syntax-variable">light</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">position</span> <span class="syntax-operator">-</span> <span class="syntax-variable">hw</span> <span class="syntax-operator">-</span> <span class="syntax-variable">hh</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >1055</a>    <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">hh</span> <span class="syntax-operator">=</span> <span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-operator">*</span><span class="syntax-variable">light</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">up</span> <span class="syntax-operator">*</span> <span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-operator">*</span><span class="syntax-variable">light</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">height</span> <span class="syntax-operator">*</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">0.5</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#1056"
             id="1056"
             class="line-number line-number-digits-4"
             data-nosnippet
-        >1056</a>    <span class="syntax-variable">corners</span><span class="syntax-punctuation syntax-punctuation-bracket">[</span><span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-integer">2</span><span class="syntax-punctuation syntax-punctuation-bracket">]</span> <span class="syntax-operator">=</span> <span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-operator">*</span><span class="syntax-variable">light</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">position</span> <span class="syntax-operator">-</span> <span class="syntax-variable">hw</span> <span class="syntax-operator">+</span> <span class="syntax-variable">hh</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >1056</a>    <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">var</span> <span class="syntax-variable">corners</span><span class="syntax-punctuation syntax-punctuation-delimiter">:</span> <span class="syntax-type">array</span><span class="syntax-punctuation">&lt;<span class="syntax-type">vec3</span><span class="syntax-punctuation">&lt;<span class="syntax-type">f32</span>&gt;</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-integer">4</span>&gt;</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#1057"
             id="1057"
             class="line-number line-number-digits-4"
             data-nosnippet
-        >1057</a>    <span class="syntax-variable">corners</span><span class="syntax-punctuation syntax-punctuation-bracket">[</span><span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-integer">3</span><span class="syntax-punctuation syntax-punctuation-bracket">]</span> <span class="syntax-operator">=</span> <span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-operator">*</span><span class="syntax-variable">light</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">position</span> <span class="syntax-operator">+</span> <span class="syntax-variable">hw</span> <span class="syntax-operator">+</span> <span class="syntax-variable">hh</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >1057</a>    <span class="syntax-variable">corners</span><span class="syntax-punctuation syntax-punctuation-bracket">[</span><span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-integer">0</span><span class="syntax-punctuation syntax-punctuation-bracket">]</span> <span class="syntax-operator">=</span> <span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-operator">*</span><span class="syntax-variable">light</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">position</span> <span class="syntax-operator">+</span> <span class="syntax-variable">hw</span> <span class="syntax-operator">-</span> <span class="syntax-variable">hh</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#1058"
             id="1058"
             class="line-number line-number-digits-4"
             data-nosnippet
-        >1058</a>
+        >1058</a>    <span class="syntax-variable">corners</span><span class="syntax-punctuation syntax-punctuation-bracket">[</span><span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-integer">1</span><span class="syntax-punctuation syntax-punctuation-bracket">]</span> <span class="syntax-operator">=</span> <span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-operator">*</span><span class="syntax-variable">light</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">position</span> <span class="syntax-operator">-</span> <span class="syntax-variable">hw</span> <span class="syntax-operator">-</span> <span class="syntax-variable">hh</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#1059"
             id="1059"
             class="line-number line-number-digits-4"
             data-nosnippet
-        >1059</a>    <span class="syntax-comment syntax-comment-line">// Backface test</span>
+        >1059</a>    <span class="syntax-variable">corners</span><span class="syntax-punctuation syntax-punctuation-bracket">[</span><span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-integer">2</span><span class="syntax-punctuation syntax-punctuation-bracket">]</span> <span class="syntax-operator">=</span> <span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-operator">*</span><span class="syntax-variable">light</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">position</span> <span class="syntax-operator">-</span> <span class="syntax-variable">hw</span> <span class="syntax-operator">+</span> <span class="syntax-variable">hh</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#1060"
             id="1060"
             class="line-number line-number-digits-4"
             data-nosnippet
-        >1060</a>    <span class="syntax-keyword syntax-keyword-control syntax-keyword-control-conditional">if</span> <span class="syntax-function syntax-function-call">dot</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">light_normal</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-constant">P</span> <span class="syntax-operator">-</span> <span class="syntax-variable">corners</span><span class="syntax-punctuation syntax-punctuation-bracket">[</span><span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-integer">0</span><span class="syntax-punctuation syntax-punctuation-bracket">]</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span> <span class="syntax-operator">&lt;=</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">0.0</span> <span class="syntax-punctuation syntax-punctuation-bracket">{</span>
+        >1060</a>    <span class="syntax-variable">corners</span><span class="syntax-punctuation syntax-punctuation-bracket">[</span><span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-integer">3</span><span class="syntax-punctuation syntax-punctuation-bracket">]</span> <span class="syntax-operator">=</span> <span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-operator">*</span><span class="syntax-variable">light</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">position</span> <span class="syntax-operator">+</span> <span class="syntax-variable">hw</span> <span class="syntax-operator">+</span> <span class="syntax-variable">hh</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#1061"
             id="1061"
             class="line-number line-number-digits-4"
             data-nosnippet
-        >1061</a>        <span class="syntax-keyword syntax-keyword-control syntax-keyword-control-return">return</span> <span class="syntax-function syntax-function-call">vec3</span><span class="syntax-punctuation">&lt;<span class="syntax-variable">f32</span>&gt;</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">0.0</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >1061</a>
 <a
             href="#1062"
             id="1062"
             class="line-number line-number-digits-4"
             data-nosnippet
-        >1062</a>    <span class="syntax-punctuation syntax-punctuation-bracket">}</span>
+        >1062</a>    <span class="syntax-comment syntax-comment-line">// Backface test</span>
 <a
             href="#1063"
             id="1063"
             class="line-number line-number-digits-4"
             data-nosnippet
-        >1063</a>
+        >1063</a>    <span class="syntax-keyword syntax-keyword-control syntax-keyword-control-conditional">if</span> <span class="syntax-function syntax-function-call">dot</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">light_normal</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-constant">P</span> <span class="syntax-operator">-</span> <span class="syntax-variable">corners</span><span class="syntax-punctuation syntax-punctuation-bracket">[</span><span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-integer">0</span><span class="syntax-punctuation syntax-punctuation-bracket">]</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span> <span class="syntax-operator">&lt;=</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">0.0</span> <span class="syntax-punctuation syntax-punctuation-bracket">{</span>
 <a
             href="#1064"
             id="1064"
             class="line-number line-number-digits-4"
             data-nosnippet
-        >1064</a>    <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-constant">LUT_SCALE</span> <span class="syntax-operator">=</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">63.0</span> <span class="syntax-operator">/</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">64.0</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >1064</a>        <span class="syntax-keyword syntax-keyword-control syntax-keyword-control-return">return</span> <span class="syntax-function syntax-function-call">vec3</span><span class="syntax-punctuation">&lt;<span class="syntax-variable">f32</span>&gt;</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">0.0</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#1065"
             id="1065"
             class="line-number line-number-digits-4"
             data-nosnippet
-        >1065</a>    <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-constant">LUT_BIAS</span>  <span class="syntax-operator">=</span>  <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">0.5</span> <span class="syntax-operator">/</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">64.0</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >1065</a>    <span class="syntax-punctuation syntax-punctuation-bracket">}</span>
 <a
             href="#1066"
             id="1066"
             class="line-number line-number-digits-4"
             data-nosnippet
-        >1066</a>    <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">uv</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">vec2</span><span class="syntax-punctuation">&lt;<span class="syntax-variable">f32</span>&gt;</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">perceptual_roughness</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-function syntax-function-call">sqrt</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-function syntax-function-call">saturate</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">1.0</span> <span class="syntax-operator">-</span> <span class="syntax-type">NdotV</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span> <span class="syntax-operator">*</span> <span class="syntax-constant">LUT_SCALE</span> <span class="syntax-operator">+</span> <span class="syntax-constant">LUT_BIAS</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >1066</a>
 <a
             href="#1067"
             id="1067"
             class="line-number line-number-digits-4"
             data-nosnippet
-        >1067</a>    <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">t1</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">textureSampleLevel</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-namespace">view_bindings</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-variable">area_light_luts</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-namespace">view_bindings</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-variable">linear_sampler</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">uv</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-integer">0</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">0.0</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >1067</a>    <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-constant">LUT_SCALE</span> <span class="syntax-operator">=</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">63.0</span> <span class="syntax-operator">/</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">64.0</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#1068"
             id="1068"
             class="line-number line-number-digits-4"
             data-nosnippet
-        >1068</a>    <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">t2</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">textureSampleLevel</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-namespace">view_bindings</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-variable">area_light_luts</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-namespace">view_bindings</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-variable">linear_sampler</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">uv</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-integer">1</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">0.0</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >1068</a>    <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-constant">LUT_BIAS</span>  <span class="syntax-operator">=</span>  <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">0.5</span> <span class="syntax-operator">/</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">64.0</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#1069"
             id="1069"
             class="line-number line-number-digits-4"
             data-nosnippet
-        >1069</a>
+        >1069</a>    <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">uv</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">vec2</span><span class="syntax-punctuation">&lt;<span class="syntax-variable">f32</span>&gt;</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">perceptual_roughness</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-function syntax-function-call">sqrt</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-function syntax-function-call">saturate</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">1.0</span> <span class="syntax-operator">-</span> <span class="syntax-type">NdotV</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span> <span class="syntax-operator">*</span> <span class="syntax-constant">LUT_SCALE</span> <span class="syntax-operator">+</span> <span class="syntax-constant">LUT_BIAS</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#1070"
             id="1070"
             class="line-number line-number-digits-4"
             data-nosnippet
-        >1070</a>    <span class="syntax-comment syntax-comment-line">// Reconstruct the GGX inverse-LTC matrix</span>
+        >1070</a>    <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">t1</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">textureSampleLevel</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-namespace">view_bindings</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-variable">area_light_luts</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-namespace">view_bindings</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-variable">linear_sampler</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">uv</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-integer">0</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">0.0</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#1071"
             id="1071"
             class="line-number line-number-digits-4"
             data-nosnippet
-        >1071</a>    <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-type">Minv</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">mat3x3</span><span class="syntax-punctuation">&lt;<span class="syntax-variable">f32</span>&gt;</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span>
+        >1071</a>    <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">t2</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">textureSampleLevel</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-namespace">view_bindings</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-variable">area_light_luts</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-namespace">view_bindings</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-variable">linear_sampler</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">uv</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-integer">1</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">0.0</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#1072"
             id="1072"
             class="line-number line-number-digits-4"
             data-nosnippet
-        >1072</a>        <span class="syntax-function syntax-function-call">vec3</span><span class="syntax-punctuation">&lt;<span class="syntax-variable">f32</span>&gt;</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">t1</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">x</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">0.0</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">t1</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">y</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span>
+        >1072</a>
 <a
             href="#1073"
             id="1073"
             class="line-number line-number-digits-4"
             data-nosnippet
-        >1073</a>        <span class="syntax-function syntax-function-call">vec3</span><span class="syntax-punctuation">&lt;<span class="syntax-variable">f32</span>&gt;</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">0.0</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span>  <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">1.0</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">0.0</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span>
+        >1073</a>    <span class="syntax-comment syntax-comment-line">// Reconstruct the GGX inverse-LTC matrix</span>
 <a
             href="#1074"
             id="1074"
             class="line-number line-number-digits-4"
             data-nosnippet
-        >1074</a>        <span class="syntax-function syntax-function-call">vec3</span><span class="syntax-punctuation">&lt;<span class="syntax-variable">f32</span>&gt;</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">t1</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">z</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">0.0</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">t1</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">w</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span>
+        >1074</a>    <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-type">Minv</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">mat3x3</span><span class="syntax-punctuation">&lt;<span class="syntax-variable">f32</span>&gt;</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span>
 <a
             href="#1075"
             id="1075"
             class="line-number line-number-digits-4"
             data-nosnippet
-        >1075</a>    <span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >1075</a>        <span class="syntax-function syntax-function-call">vec3</span><span class="syntax-punctuation">&lt;<span class="syntax-variable">f32</span>&gt;</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">t1</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">x</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">0.0</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">t1</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">y</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span>
 <a
             href="#1076"
             id="1076"
             class="line-number line-number-digits-4"
             data-nosnippet
-        >1076</a>    <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">spec</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">ltc_integrate_quad</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant">N</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-constant">V</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-constant">P</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-type">Minv</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">corners</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >1076</a>        <span class="syntax-function syntax-function-call">vec3</span><span class="syntax-punctuation">&lt;<span class="syntax-variable">f32</span>&gt;</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">0.0</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span>  <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">1.0</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">0.0</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span>
 <a
             href="#1077"
             id="1077"
             class="line-number line-number-digits-4"
             data-nosnippet
-        >1077</a>
+        >1077</a>        <span class="syntax-function syntax-function-call">vec3</span><span class="syntax-punctuation">&lt;<span class="syntax-variable">f32</span>&gt;</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">t1</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">z</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">0.0</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">t1</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">w</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span>
 <a
             href="#1078"
             id="1078"
             class="line-number line-number-digits-4"
             data-nosnippet
-        >1078</a>    <span class="syntax-comment syntax-comment-line">// Use Lambertian diffuse, Burley would require a second LUT</span>
+        >1078</a>    <span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#1079"
             id="1079"
             class="line-number line-number-digits-4"
             data-nosnippet
-        >1079</a>    <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">identity</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">mat3x3</span><span class="syntax-punctuation">&lt;<span class="syntax-variable">f32</span>&gt;</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span>
+        >1079</a>    <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">spec</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">ltc_integrate_quad</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant">N</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-constant">V</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-constant">P</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-type">Minv</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">corners</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#1080"
             id="1080"
             class="line-number line-number-digits-4"
             data-nosnippet
-        >1080</a>        <span class="syntax-function syntax-function-call">vec3</span><span class="syntax-punctuation">&lt;<span class="syntax-variable">f32</span>&gt;</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">1.0</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">0.0</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">0.0</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span>
+        >1080</a>
 <a
             href="#1081"
             id="1081"
             class="line-number line-number-digits-4"
             data-nosnippet
-        >1081</a>        <span class="syntax-function syntax-function-call">vec3</span><span class="syntax-punctuation">&lt;<span class="syntax-variable">f32</span>&gt;</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">0.0</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">1.0</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">0.0</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span>
+        >1081</a>    <span class="syntax-comment syntax-comment-line">// Use Lambertian diffuse, Burley would require a second LUT</span>
 <a
             href="#1082"
             id="1082"
             class="line-number line-number-digits-4"
             data-nosnippet
-        >1082</a>        <span class="syntax-function syntax-function-call">vec3</span><span class="syntax-punctuation">&lt;<span class="syntax-variable">f32</span>&gt;</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">0.0</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">0.0</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">1.0</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span>
+        >1082</a>    <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">identity</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">mat3x3</span><span class="syntax-punctuation">&lt;<span class="syntax-variable">f32</span>&gt;</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span>
 <a
             href="#1083"
             id="1083"
             class="line-number line-number-digits-4"
             data-nosnippet
-        >1083</a>    <span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >1083</a>        <span class="syntax-function syntax-function-call">vec3</span><span class="syntax-punctuation">&lt;<span class="syntax-variable">f32</span>&gt;</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">1.0</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">0.0</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">0.0</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span>
 <a
             href="#1084"
             id="1084"
             class="line-number line-number-digits-4"
             data-nosnippet
-        >1084</a>    <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">diff</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">select</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">0.0</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-function syntax-function-call">ltc_integrate_quad</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant">N</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-constant">V</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-constant">P</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">identity</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">corners</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">enable_diffuse</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >1084</a>        <span class="syntax-function syntax-function-call">vec3</span><span class="syntax-punctuation">&lt;<span class="syntax-variable">f32</span>&gt;</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">0.0</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">1.0</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">0.0</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span>
 <a
             href="#1085"
             id="1085"
             class="line-number line-number-digits-4"
             data-nosnippet
-        >1085</a>
+        >1085</a>        <span class="syntax-function syntax-function-call">vec3</span><span class="syntax-punctuation">&lt;<span class="syntax-variable">f32</span>&gt;</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">0.0</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">0.0</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">1.0</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span>
 <a
             href="#1086"
             id="1086"
             class="line-number line-number-digits-4"
             data-nosnippet
-        >1086</a>    <span class="syntax-comment syntax-comment-line">// t2.x encodes the bsdf magnitude and t2.y the fresnel direction</span>
+        >1086</a>    <span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#1087"
             id="1087"
             class="line-number line-number-digits-4"
             data-nosnippet
-        >1087</a>    <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-constant">F0</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">mix</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-operator">*</span><span class="syntax-variable">input</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-type">F0_dielectric</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-operator">*</span><span class="syntax-variable">input</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-type">F0_metallic</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-operator">*</span><span class="syntax-variable">input</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">metallic</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >1087</a>    <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">diff</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">select</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">0.0</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-function syntax-function-call">ltc_integrate_quad</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant">N</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-constant">V</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-constant">P</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">identity</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">corners</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">enable_diffuse</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#1088"
             id="1088"
             class="line-number line-number-digits-4"
             data-nosnippet
-        >1088</a>    <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">spec_weight</span> <span class="syntax-operator">=</span> <span class="syntax-constant">F0</span> <span class="syntax-operator">*</span> <span class="syntax-variable">t2</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">x</span> <span class="syntax-operator">+</span> <span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">1.0</span> <span class="syntax-operator">-</span> <span class="syntax-constant">F0</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span> <span class="syntax-operator">*</span> <span class="syntax-variable">t2</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">y</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >1088</a>
 <a
             href="#1089"
             id="1089"
             class="line-number line-number-digits-4"
             data-nosnippet
-        >1089</a>
+        >1089</a>    <span class="syntax-comment syntax-comment-line">// t2.x encodes the bsdf magnitude and t2.y the fresnel direction</span>
 <a
             href="#1090"
             id="1090"
             class="line-number line-number-digits-4"
             data-nosnippet
-        >1090</a><span class="syntax-attribute">@<span class="syntax-attribute">if</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant">STANDARD_MATERIAL_CLEARCOAT</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span></span> <span class="syntax-punctuation syntax-punctuation-bracket">{</span>
+        >1090</a>    <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-constant">F0</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">mix</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-operator">*</span><span class="syntax-variable">input</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-type">F0_dielectric</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-operator">*</span><span class="syntax-variable">input</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-type">F0_metallic</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-operator">*</span><span class="syntax-variable">input</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">metallic</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#1091"
             id="1091"
             class="line-number line-number-digits-4"
             data-nosnippet
-        >1091</a>    <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">clearcoat_N</span> <span class="syntax-operator">=</span> <span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-operator">*</span><span class="syntax-variable">input</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">layers</span><span class="syntax-punctuation syntax-punctuation-bracket">[</span><span class="syntax-constant">LAYER_CLEARCOAT</span><span class="syntax-punctuation syntax-punctuation-bracket">]</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-constant">N</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >1091</a>    <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">spec_weight</span> <span class="syntax-operator">=</span> <span class="syntax-constant">F0</span> <span class="syntax-operator">*</span> <span class="syntax-variable">t2</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">x</span> <span class="syntax-operator">+</span> <span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">1.0</span> <span class="syntax-operator">-</span> <span class="syntax-constant">F0</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span> <span class="syntax-operator">*</span> <span class="syntax-variable">t2</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">y</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#1092"
             id="1092"
             class="line-number line-number-digits-4"
             data-nosnippet
-        >1092</a>    <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">clearcoat_strength</span> <span class="syntax-operator">=</span> <span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-operator">*</span><span class="syntax-variable">input</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">clearcoat_strength</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >1092</a>
 <a
             href="#1093"
             id="1093"
             class="line-number line-number-digits-4"
             data-nosnippet
-        >1093</a>    <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">clearcoat_perceptual_roughness</span> <span class="syntax-operator">=</span> <span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-operator">*</span><span class="syntax-variable">input</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">layers</span><span class="syntax-punctuation syntax-punctuation-bracket">[</span><span class="syntax-constant">LAYER_CLEARCOAT</span><span class="syntax-punctuation syntax-punctuation-bracket">]</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">perceptual_roughness</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >1093</a><span class="syntax-attribute">@<span class="syntax-attribute">if</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant">STANDARD_MATERIAL_CLEARCOAT</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span></span> <span class="syntax-punctuation syntax-punctuation-bracket">{</span>
 <a
             href="#1094"
             id="1094"
             class="line-number line-number-digits-4"
             data-nosnippet
-        >1094</a>    <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">clearcoat_NdotV</span> <span class="syntax-operator">=</span> <span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-operator">*</span><span class="syntax-variable">input</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">layers</span><span class="syntax-punctuation syntax-punctuation-bracket">[</span><span class="syntax-constant">LAYER_CLEARCOAT</span><span class="syntax-punctuation syntax-punctuation-bracket">]</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-type">NdotV</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >1094</a>    <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">clearcoat_N</span> <span class="syntax-operator">=</span> <span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-operator">*</span><span class="syntax-variable">input</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">layers</span><span class="syntax-punctuation syntax-punctuation-bracket">[</span><span class="syntax-constant">LAYER_CLEARCOAT</span><span class="syntax-punctuation syntax-punctuation-bracket">]</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-constant">N</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#1095"
             id="1095"
             class="line-number line-number-digits-4"
             data-nosnippet
-        >1095</a>
+        >1095</a>    <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">clearcoat_strength</span> <span class="syntax-operator">=</span> <span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-operator">*</span><span class="syntax-variable">input</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">clearcoat_strength</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#1096"
             id="1096"
             class="line-number line-number-digits-4"
             data-nosnippet
-        >1096</a>    <span class="syntax-comment syntax-comment-line">// Sample LUTs for clearcoat layer</span>
+        >1096</a>    <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">clearcoat_perceptual_roughness</span> <span class="syntax-operator">=</span> <span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-operator">*</span><span class="syntax-variable">input</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">layers</span><span class="syntax-punctuation syntax-punctuation-bracket">[</span><span class="syntax-constant">LAYER_CLEARCOAT</span><span class="syntax-punctuation syntax-punctuation-bracket">]</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">perceptual_roughness</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#1097"
             id="1097"
             class="line-number line-number-digits-4"
             data-nosnippet
-        >1097</a>    <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">cc_uv</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">vec2</span><span class="syntax-punctuation">&lt;<span class="syntax-variable">f32</span>&gt;</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">clearcoat_perceptual_roughness</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-function syntax-function-call">sqrt</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-function syntax-function-call">saturate</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">1.0</span> <span class="syntax-operator">-</span> <span class="syntax-variable">clearcoat_NdotV</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span> <span class="syntax-operator">*</span> <span class="syntax-constant">LUT_SCALE</span> <span class="syntax-operator">+</span> <span class="syntax-constant">LUT_BIAS</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >1097</a>    <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">clearcoat_NdotV</span> <span class="syntax-operator">=</span> <span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-operator">*</span><span class="syntax-variable">input</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">layers</span><span class="syntax-punctuation syntax-punctuation-bracket">[</span><span class="syntax-constant">LAYER_CLEARCOAT</span><span class="syntax-punctuation syntax-punctuation-bracket">]</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-type">NdotV</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#1098"
             id="1098"
             class="line-number line-number-digits-4"
             data-nosnippet
-        >1098</a>    <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">tc1</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">textureSampleLevel</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-namespace">view_bindings</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-variable">area_light_luts</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-namespace">view_bindings</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-variable">linear_sampler</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">cc_uv</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-integer">0</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">0.0</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >1098</a>
 <a
             href="#1099"
             id="1099"
             class="line-number line-number-digits-4"
             data-nosnippet
-        >1099</a>    <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">tc2</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">textureSampleLevel</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-namespace">view_bindings</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-variable">area_light_luts</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-namespace">view_bindings</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-variable">linear_sampler</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">cc_uv</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-integer">1</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">0.0</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >1099</a>    <span class="syntax-comment syntax-comment-line">// Sample LUTs for clearcoat layer</span>
 <a
             href="#1100"
             id="1100"
             class="line-number line-number-digits-4"
             data-nosnippet
-        >1100</a>    <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-type">Minv_cc</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">mat3x3</span><span class="syntax-punctuation">&lt;<span class="syntax-variable">f32</span>&gt;</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span>
+        >1100</a>    <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">cc_uv</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">vec2</span><span class="syntax-punctuation">&lt;<span class="syntax-variable">f32</span>&gt;</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">clearcoat_perceptual_roughness</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-function syntax-function-call">sqrt</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-function syntax-function-call">saturate</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">1.0</span> <span class="syntax-operator">-</span> <span class="syntax-variable">clearcoat_NdotV</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span> <span class="syntax-operator">*</span> <span class="syntax-constant">LUT_SCALE</span> <span class="syntax-operator">+</span> <span class="syntax-constant">LUT_BIAS</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#1101"
             id="1101"
             class="line-number line-number-digits-4"
             data-nosnippet
-        >1101</a>        <span class="syntax-function syntax-function-call">vec3</span><span class="syntax-punctuation">&lt;<span class="syntax-variable">f32</span>&gt;</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">tc1</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">x</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">0.0</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">tc1</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">y</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span>
+        >1101</a>    <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">tc1</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">textureSampleLevel</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-namespace">view_bindings</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-variable">area_light_luts</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-namespace">view_bindings</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-variable">linear_sampler</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">cc_uv</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-integer">0</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">0.0</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#1102"
             id="1102"
             class="line-number line-number-digits-4"
             data-nosnippet
-        >1102</a>        <span class="syntax-function syntax-function-call">vec3</span><span class="syntax-punctuation">&lt;<span class="syntax-variable">f32</span>&gt;</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">0.0</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span>   <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">1.0</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">0.0</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span>
+        >1102</a>    <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">tc2</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">textureSampleLevel</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-namespace">view_bindings</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-variable">area_light_luts</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-namespace">view_bindings</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-variable">linear_sampler</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">cc_uv</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-integer">1</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">0.0</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#1103"
             id="1103"
             class="line-number line-number-digits-4"
             data-nosnippet
-        >1103</a>        <span class="syntax-function syntax-function-call">vec3</span><span class="syntax-punctuation">&lt;<span class="syntax-variable">f32</span>&gt;</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">tc1</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">z</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">0.0</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">tc1</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">w</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span>
+        >1103</a>    <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-type">Minv_cc</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">mat3x3</span><span class="syntax-punctuation">&lt;<span class="syntax-variable">f32</span>&gt;</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span>
 <a
             href="#1104"
             id="1104"
             class="line-number line-number-digits-4"
             data-nosnippet
-        >1104</a>    <span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >1104</a>        <span class="syntax-function syntax-function-call">vec3</span><span class="syntax-punctuation">&lt;<span class="syntax-variable">f32</span>&gt;</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">tc1</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">x</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">0.0</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">tc1</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">y</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span>
 <a
             href="#1105"
             id="1105"
             class="line-number line-number-digits-4"
             data-nosnippet
-        >1105</a>    <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">spec_cc</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">ltc_integrate_quad</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">clearcoat_N</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-constant">V</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-constant">P</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-type">Minv_cc</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">corners</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >1105</a>        <span class="syntax-function syntax-function-call">vec3</span><span class="syntax-punctuation">&lt;<span class="syntax-variable">f32</span>&gt;</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">0.0</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span>   <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">1.0</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">0.0</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span>
 <a
             href="#1106"
             id="1106"
             class="line-number line-number-digits-4"
             data-nosnippet
-        >1106</a>
+        >1106</a>        <span class="syntax-function syntax-function-call">vec3</span><span class="syntax-punctuation">&lt;<span class="syntax-variable">f32</span>&gt;</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">tc1</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">z</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">0.0</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">tc1</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">w</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span>
 <a
             href="#1107"
             id="1107"
             class="line-number line-number-digits-4"
             data-nosnippet
-        >1107</a>    <span class="syntax-comment syntax-comment-line">// Clearcoat has F0=0.04</span>
+        >1107</a>    <span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#1108"
             id="1108"
             class="line-number line-number-digits-4"
             data-nosnippet
-        >1108</a>    <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">spec_weight_cc</span> <span class="syntax-operator">=</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">0.04</span> <span class="syntax-operator">*</span> <span class="syntax-variable">tc2</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">x</span> <span class="syntax-operator">+</span> <span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">1.0</span> <span class="syntax-operator">-</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">0.04</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span> <span class="syntax-operator">*</span> <span class="syntax-variable">tc2</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">y</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >1108</a>    <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">var</span> <span class="syntax-variable">spec_cc</span> <span class="syntax-operator">=</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">0.0</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#1109"
             id="1109"
             class="line-number line-number-digits-4"
             data-nosnippet
-        >1109</a>    <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-type">Fc</span> <span class="syntax-operator">=</span> <span class="syntax-variable">clearcoat_strength</span> <span class="syntax-operator">*</span> <span class="syntax-variable">spec_weight_cc</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >1109</a>    <span class="syntax-keyword syntax-keyword-control syntax-keyword-control-conditional">if</span> <span class="syntax-variable">clearcoat_strength</span> <span class="syntax-operator">&gt;</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">0.0</span> <span class="syntax-punctuation syntax-punctuation-bracket">{</span>
 <a
             href="#1110"
             id="1110"
             class="line-number line-number-digits-4"
             data-nosnippet
-        >1110</a>    <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">inv_Fc</span> <span class="syntax-operator">=</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">1.0</span> <span class="syntax-operator">-</span> <span class="syntax-type">Fc</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >1110</a>        <span class="syntax-variable">spec_cc</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">ltc_integrate_quad</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">clearcoat_N</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-constant">V</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-constant">P</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-type">Minv_cc</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">corners</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#1111"
             id="1111"
             class="line-number line-number-digits-4"
             data-nosnippet
-        >1111</a>
+        >1111</a>    <span class="syntax-punctuation syntax-punctuation-bracket">}</span>
 <a
             href="#1112"
             id="1112"
             class="line-number line-number-digits-4"
             data-nosnippet
-        >1112</a>    <span class="syntax-keyword syntax-keyword-control syntax-keyword-control-return">return</span> <span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">spec_weight</span> <span class="syntax-operator">*</span> <span class="syntax-variable">spec</span> <span class="syntax-operator">*</span> <span class="syntax-variable">inv_Fc</span> <span class="syntax-operator">+</span> <span class="syntax-variable">diffuse_color</span> <span class="syntax-operator">*</span> <span class="syntax-variable">diff</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span> <span class="syntax-operator">*</span> <span class="syntax-variable">inv_Fc</span>
+        >1112</a>
 <a
             href="#1113"
             id="1113"
             class="line-number line-number-digits-4"
             data-nosnippet
-        >1113</a>        <span class="syntax-operator">+</span> <span class="syntax-variable">spec_weight_cc</span> <span class="syntax-operator">*</span> <span class="syntax-variable">spec_cc</span> <span class="syntax-operator">*</span> <span class="syntax-variable">clearcoat_strength</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span> <span class="syntax-operator">*</span> <span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-operator">*</span><span class="syntax-variable">light</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">color</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">rgb</span> <span class="syntax-operator">*</span> <span class="syntax-variable">range_falloff</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >1113</a>    <span class="syntax-comment syntax-comment-line">// Clearcoat has F0=0.04</span>
 <a
             href="#1114"
             id="1114"
             class="line-number line-number-digits-4"
             data-nosnippet
-        >1114</a><span class="syntax-punctuation syntax-punctuation-bracket">}</span> <span class="syntax-attribute">@<span class="syntax-attribute">else</span></span> <span class="syntax-punctuation syntax-punctuation-bracket">{</span>
+        >1114</a>    <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">spec_weight_cc</span> <span class="syntax-operator">=</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">0.04</span> <span class="syntax-operator">*</span> <span class="syntax-variable">tc2</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">x</span> <span class="syntax-operator">+</span> <span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">1.0</span> <span class="syntax-operator">-</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">0.04</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span> <span class="syntax-operator">*</span> <span class="syntax-variable">tc2</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">y</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#1115"
             id="1115"
             class="line-number line-number-digits-4"
             data-nosnippet
-        >1115</a>    <span class="syntax-keyword syntax-keyword-control syntax-keyword-control-return">return</span> <span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">spec_weight</span> <span class="syntax-operator">*</span> <span class="syntax-variable">spec</span> <span class="syntax-operator">+</span> <span class="syntax-variable">diffuse_color</span> <span class="syntax-operator">*</span> <span class="syntax-variable">diff</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span> <span class="syntax-operator">*</span> <span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-operator">*</span><span class="syntax-variable">light</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">color</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">rgb</span> <span class="syntax-operator">*</span> <span class="syntax-variable">range_falloff</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >1115</a>    <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-type">Fc</span> <span class="syntax-operator">=</span> <span class="syntax-variable">clearcoat_strength</span> <span class="syntax-operator">*</span> <span class="syntax-variable">spec_weight_cc</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#1116"
             id="1116"
             class="line-number line-number-digits-4"
             data-nosnippet
-        >1116</a><span class="syntax-punctuation syntax-punctuation-bracket">}</span>
+        >1116</a>    <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">inv_Fc</span> <span class="syntax-operator">=</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">1.0</span> <span class="syntax-operator">-</span> <span class="syntax-type">Fc</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#1117"
             id="1117"
             class="line-number line-number-digits-4"
             data-nosnippet
-        >1117</a><span class="syntax-punctuation syntax-punctuation-bracket">}</span></code>
+        >1117</a>
+<a
+            href="#1118"
+            id="1118"
+            class="line-number line-number-digits-4"
+            data-nosnippet
+        >1118</a>    <span class="syntax-keyword syntax-keyword-control syntax-keyword-control-return">return</span> <span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">spec_weight</span> <span class="syntax-operator">*</span> <span class="syntax-variable">spec</span> <span class="syntax-operator">*</span> <span class="syntax-variable">inv_Fc</span> <span class="syntax-operator">+</span> <span class="syntax-variable">diffuse_color</span> <span class="syntax-operator">*</span> <span class="syntax-variable">diff</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span> <span class="syntax-operator">*</span> <span class="syntax-variable">inv_Fc</span>
+<a
+            href="#1119"
+            id="1119"
+            class="line-number line-number-digits-4"
+            data-nosnippet
+        >1119</a>        <span class="syntax-operator">+</span> <span class="syntax-variable">spec_weight_cc</span> <span class="syntax-operator">*</span> <span class="syntax-variable">spec_cc</span> <span class="syntax-operator">*</span> <span class="syntax-variable">clearcoat_strength</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span> <span class="syntax-operator">*</span> <span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-operator">*</span><span class="syntax-variable">light</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">color</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">rgb</span> <span class="syntax-operator">*</span> <span class="syntax-variable">range_falloff</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+<a
+            href="#1120"
+            id="1120"
+            class="line-number line-number-digits-4"
+            data-nosnippet
+        >1120</a><span class="syntax-punctuation syntax-punctuation-bracket">}</span> <span class="syntax-attribute">@<span class="syntax-attribute">else</span></span> <span class="syntax-punctuation syntax-punctuation-bracket">{</span>
+<a
+            href="#1121"
+            id="1121"
+            class="line-number line-number-digits-4"
+            data-nosnippet
+        >1121</a>    <span class="syntax-keyword syntax-keyword-control syntax-keyword-control-return">return</span> <span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">spec_weight</span> <span class="syntax-operator">*</span> <span class="syntax-variable">spec</span> <span class="syntax-operator">+</span> <span class="syntax-variable">diffuse_color</span> <span class="syntax-operator">*</span> <span class="syntax-variable">diff</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span> <span class="syntax-operator">*</span> <span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-operator">*</span><span class="syntax-variable">light</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">color</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">rgb</span> <span class="syntax-operator">*</span> <span class="syntax-variable">range_falloff</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+<a
+            href="#1122"
+            id="1122"
+            class="line-number line-number-digits-4"
+            data-nosnippet
+        >1122</a><span class="syntax-punctuation syntax-punctuation-bracket">}</span>
+<a
+            href="#1123"
+            id="1123"
+            class="line-number line-number-digits-4"
+            data-nosnippet
+        >1123</a><span class="syntax-punctuation syntax-punctuation-bracket">}</span></code>
 </pre>
 
         </div>

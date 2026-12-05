@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        
+        ray_cone - bevy_solari
+        
+    </title>
+
+    <link rel="stylesheet" href="../../../../../-/static/css/inter/inter-9561bfa20570.css">
+    <link rel="stylesheet" href="../../../../../-/static/css/source_code_pro/source_code_pro-c093e808a1a8.css">
+
+    <link rel="stylesheet" href="../../../../../-/static/css/themes-efbee83e3b36.css">
+    <link rel="stylesheet" href="../../../../../-/static/css/styles-e03422e8bf10.css">
+    <link rel="stylesheet" href="../../../../../-/static/css/icons-97fef4c6a39f.css">
+    <link rel="stylesheet" href="../../../../../-/static/css/syntax-0c89051c85f7.css">
+    <script src="../../../../../-/static/js/settings-bc92e76fa937.js"></script>
+
+    
+</head>
+
+<body>
+    <div class="nav">
+        <a class="nav-item nav-item-bd-right muted-link" href="../../../../../index.html">
+            <span class="icon icon-home"></span>
+        </a>
+        <a id="show-package" class="nav-item nav-item-bd-right muted-link icon-and-text" href="#">
+            bevy_solari 0.20.0-dev
+            <span class="icon icon-mod-small icon-down"></span>
+        </a>
+        <div id="package-menu">
+    <div>
+        <div class="title">Package</div>
+        <div class="body">
+            
+            <a class="muted-link icon-and-text" href="https://bevy.org"><span class="icon icon-home"></span>Homepage</a>
+            
+            
+            <a class="muted-link icon-and-text" href="https://github.com/bevyengine/bevy"><span
+                    class="icon icon-repository"></span>Repository</a>
+            
+            
+            <a class="muted-link icon-and-text" href="#"><span class="icon icon-license"></span>MIT OR Apache-2.0</a>
+            
+        </div>
+    </div>
+
+    <div>
+        <div class="title">Dependencies</div>
+        <div class="body">
+            
+            <a class="muted-link"
+                href="../../../../../bevy_pbr/0.20.0-dev/bevy_pbr/index.html">
+                bevy_pbr 0.20.0-dev
+            </a>
+            
+            <a class="muted-link"
+                href="../../../../../bevy_render/0.20.0-dev/bevy_render/index.html">
+                bevy_render 0.20.0-dev
+            </a>
+            
+            
+        </div>
+    </div>
+
+    <div>
+        <div class="title">Versions</div>
+        <div id="package-versions-list" class="body"></div>
+    </div>
+</div>
+        <button id="show-settings" class="nav-item nav-item-bd-left muted-link" aria-label="Show settings">
+            <span class="icon icon-settings"></span>
+        </button>
+        <div id="settings-menu">
+    <div class="settings-title">Theme</div>
+    <label>
+        <input type="radio" name="theme" id="theme-auto" value="auto"> Auto
+    </label>
+    <label>
+        <input type="radio" name="theme" id="theme-dark" value="dark"> Dark
+    </label>
+    <label>
+        <input type="radio" name="theme" id="theme-light" value="light"> Light
+    </label>
+</div>
+    </div>
+    <div class="content">
+        <input type="text" id="search" placeholder="Search" oninput="searchDebounced()" autocomplete="off">
+
+        <div id="innerContent">
+            
+            <h2>
+                <a class="path" href="../../index.html">bevy_solari</a><span>::</span><wbr><a class="path" href="../index.html">scene</a><span>::</span><wbr><a class="module" href="index.html">ray_cone</a>
+            </h2>
+            
+
+            
+
+<a class="module" href="../../../src/bevy_solari/scene/ray_cone.html">Source</a>
+
+
+<div class="comment"><p>Ray cones track the footprint of a pixel along a path, which is used to pick texture mip levels.</p>
+<p>Improved Shader and Texture Level of Detail Using Ray Cones, Akenine-Moller et al. 2021
+https://jcgt.org/published/0010/01/01</p>
+<p>Texture Level of Detail Strategies for Real-Time Ray Tracing, Akenine-Moller et al. 2019 (Ray Tracing Gems, chapter 20)
+https://doi.org/10.1007/978-1-4842-4427-2_20</p>
+</div>
+
+
+
+
+<h3 class="item-list-title">Constants</h3>
+<ul class="item-list">
+    
+    <li>
+        <div>
+            <a class="const" href="const.RAY_CONE_MAX_CURVATURE_SPREAD.html">RAY_CONE_MAX_CURVATURE_SPREAD</a>
+            
+        </div>
+        <div>
+            <div class="comment-inline"><p>Equation 5 relies on a small angle approximation, which breaks down for wide cones hitting tightly curved surfaces.
+Left unbounded, a few such bounces can overflow the cone to infinity.</p>
+</div>
+        </div>
+    </li>
+    
+    <li>
+        <div>
+            <a class="const" href="const.RAY_CONE_MAX_ROUGHNESS.html">RAY_CONE_MAX_ROUGHNESS</a>
+            
+        </div>
+        <div>
+            <div class="comment-inline"><p>Diffuse surfaces are treated as fully rough, but the roughness spread diverges at a roughness of 1.0.</p>
+</div>
+        </div>
+    </li>
+    
+    <li>
+        <div>
+            <a class="const" href="const.RAY_CONE_MIN_NDOTD.html">RAY_CONE_MIN_NDOTD</a>
+            
+        </div>
+        <div>
+            <div class="comment-inline"><p>Grazing angles make the curvature spread diverge.</p>
+</div>
+        </div>
+    </li>
+    
+    <li>
+        <div>
+            <a class="const" href="const.TEXTURE_LOD_MIP_0.html">TEXTURE_LOD_MIP_0</a>
+            
+        </div>
+        <div>
+            <div class="comment-inline"><p>A texture LOD that samples mip 0.</p>
+</div>
+        </div>
+    </li>
+    
+</ul>
+
+
+
+
+
+
+
+<h3 class="item-list-title">Structs</h3>
+<ul class="item-list">
+    
+    <li>
+        <div>
+            <a class="struct" href="struct.RayCone.html">RayCone</a>
+            
+        </div>
+        <div>
+            
+        </div>
+    </li>
+    
+</ul>
+
+
+
+<h3 class="item-list-title">Functions</h3>
+<ul class="item-list">
+    
+    <li>
+        <div>
+            <a class="fn" href="fn.edge_curvature.html">edge_curvature</a>
+            
+        </div>
+        <div>
+            
+        </div>
+    </li>
+    
+    <li>
+        <div>
+            <a class="fn" href="fn.ray_cone_apply_curvature.html">ray_cone_apply_curvature</a>
+            
+        </div>
+        <div>
+            <div class="comment-inline"><p>Change the spread of a cone reflecting off a curved surface. The cone must already be propagated to the hit point.</p>
+</div>
+        </div>
+    </li>
+    
+    <li>
+        <div>
+            <a class="fn" href="fn.ray_cone_apply_roughness.html">ray_cone_apply_roughness</a>
+            
+        </div>
+        <div>
+            <div class="comment-inline"><p>Widen a cone scattering off a rough surface.</p>
+</div>
+        </div>
+    </li>
+    
+    <li>
+        <div>
+            <a class="fn" href="fn.ray_cone_from_camera.html">ray_cone_from_camera</a>
+            
+        </div>
+        <div>
+            <div class="comment-inline"><p>The cone of a camera ray through a single pixel.</p>
+</div>
+        </div>
+    </li>
+    
+    <li>
+        <div>
+            <a class="fn" href="fn.ray_cone_propagate.html">ray_cone_propagate</a>
+            
+        </div>
+        <div>
+            <div class="comment-inline"><p>Grow the cone along a ray of length <code>t</code>.</p>
+</div>
+        </div>
+    </li>
+    
+    <li>
+        <div>
+            <a class="fn" href="fn.ray_cone_scatter.html">ray_cone_scatter</a>
+            
+        </div>
+        <div>
+            <div class="comment-inline"><p>Change the spread of a cone scattering off a surface, from both its curvature and its roughness.
+See <code>ray_cone_apply_curvature</code> and <code>ray_cone_apply_roughness</code>.</p>
+</div>
+        </div>
+    </li>
+    
+    <li>
+        <div>
+            <a class="fn" href="fn.ray_cone_texture_lod.html">ray_cone_texture_lod</a>
+            
+        </div>
+        <div>
+            <div class="comment-inline"><p>Isotropic mip level of a ray cone's footprint on a triangle, without the texture's own resolution
+(<code>sample_texture</code> adds it). Sampled as a single level with <code>textureSampleLevel</code>.</p>
+</div>
+        </div>
+    </li>
+    
+    <li>
+        <div>
+            <a class="fn" href="fn.triangle_curvature.html">triangle_curvature</a>
+            
+        </div>
+        <div>
+            <div class="comment-inline"><p>Approximate mean curvature of a triangle, averaged from the curvature along each of its edges.</p>
+</div>
+        </div>
+    </li>
+    
+</ul>
+
+
+
+
+
+
+
+        </div>
+    </div>
+
+    <script src="../../../../common.js"></script>
+    <script src="../../../items.js"></script>
+
+    <script>
+        window.DOCS_THIS_PACKAGE = {
+            name: "bevy_solari",
+            root: "../../../",
+        };
+    </script>
+    <script src="../../../../../-/static/js/package-c6f0025b26cc.js"></script>
+    <script src="../../../../../-/static/js/search-3fcbb9dab4de.js"></script>
+    <script src="../../../../../-/static/js/lineNumbers-f3587b24e2cd.js"></script>
+</body>
+
+</html>

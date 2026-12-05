@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>
         
-        atmosphere - bevy_solari
+        RAY_CONE_MAX_ROUGHNESS - bevy_solari
         
     </title>
 
@@ -93,7 +93,7 @@
         <div id="innerContent">
             
             <h2>
-                <a class="path" href="../../index.html">bevy_solari</a><span>::</span><wbr><a class="path" href="../index.html">realtime</a><span>::</span><wbr><a class="path" href="index.html">bindings</a><span>::</span><wbr><a class="var" href="#">atmosphere</a>
+                <a class="path" href="../../index.html">bevy_solari</a><span>::</span><wbr><a class="path" href="../index.html">scene</a><span>::</span><wbr><a class="path" href="index.html">ray_cone</a><span>::</span><wbr><a class="const" href="#">RAY_CONE_MAX_ROUGHNESS</a>
             </h2>
             
 
@@ -101,14 +101,14 @@
 
 
 
-<a class="module" href="../../../src/bevy_solari/realtime/bindings.html#24">Source</a>
+<a class="module" href="../../../src/bevy_solari/scene/ray_cone.html#12">Source</a>
 
 
 <pre class="code-block">
-<code>@group(1) @binding(12)
-var&#60;uniform&#62; atmosphere: <a class="struct" href="../../../../../bevy_pbr/0.20.0-dev/bevy_pbr/atmosphere/types/struct.Atmosphere.html">Atmosphere</a>;</code>
+<code>const RAY_CONE_MAX_ROUGHNESS = 0.99;</code>
 </pre>
-
+<div class="comment"><p>Diffuse surfaces are treated as fully rough, but the roughness spread diverges at a roughness of 1.0.</p>
+</div>
 
 
         </div>

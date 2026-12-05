@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>
         
-        atmosphere - bevy_solari
+        ray_cone_texture_lod - bevy_solari
         
     </title>
 
@@ -93,47 +93,32 @@
         <div id="innerContent">
             
             <h2>
-                <a class="path" href="../../index.html">bevy_solari</a><span>::</span><wbr><a class="path" href="../index.html">realtime</a><span>::</span><wbr><a class="module" href="index.html">atmosphere</a>
+                <a class="path" href="../../index.html">bevy_solari</a><span>::</span><wbr><a class="path" href="../index.html">scene</a><span>::</span><wbr><a class="path" href="index.html">ray_cone</a><span>::</span><wbr><a class="fn" href="#">ray_cone_texture_lod</a>
             </h2>
             
 
             
 
-<a class="module" href="../../../src/bevy_solari/realtime/atmosphere.html">Source</a>
 
 
+<a class="module" href="../../../src/bevy_solari/scene/ray_cone.html#100-115">Source</a>
 
 
-
-
-
-
-
-
-
-
-
-
-
-<h3 class="item-list-title">Functions</h3>
-<ul class="item-list">
-    
-    <li>
-        <div>
-            <a class="fn" href="fn.calculate_light_contribution.html">calculate_light_contribution</a>
-            
-        </div>
-        <div>
-            
-        </div>
-    </li>
-    
-</ul>
-
-
-
-
-
+<pre class="code-block"><code>fn ray_cone_texture_lod(
+    world_vertices: array&lt;vec3&lt;f32&gt;, 3&gt;, 
+    uvs: array&lt;vec2&lt;f32&gt;, 3&gt;, 
+    ray_direction: vec3&lt;f32&gt;, 
+    ray_cone_width: f32
+) -> f32</code>
+</pre>
+<div class="comment"><p>Isotropic mip level of a ray cone's footprint on a triangle, without the texture's own resolution
+(<code>sample_texture</code> adds it). Sampled as a single level with <code>textureSampleLevel</code>.</p>
+<p>Texture Level of Detail Strategies for Real-Time Ray Tracing, Ray Tracing Gems chapter 20, equation 34:
+0.5 * log2(uv area / world area) + log2(cone width / |n . d|).
+https://doi.org/10.1007/978-1-4842-4427-2_20</p>
+<p>The cone width is its full width rather than its radius, so that a camera ray picks the same mip level as the
+screen-space derivatives of rasterization would.</p>
+</div>
 
 
         </div>

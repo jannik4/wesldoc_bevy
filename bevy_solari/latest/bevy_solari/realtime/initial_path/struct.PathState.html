@@ -101,7 +101,7 @@
 
 
 
-<a class="module" href="../../../src/bevy_solari/realtime/initial_path.html#36-56">Source</a>
+<a class="module" href="../../../src/bevy_solari/realtime/initial_path.html#36-58">Source</a>
 
 
 <pre class="code-block">
@@ -110,6 +110,7 @@
     normal: vec3&lt;f32&gt;,
     wo: vec3&lt;f32&gt;,
     material: <a class="struct" href="../../scene/bindings/struct.ResolvedMaterial.html">ResolvedMaterial</a>,
+    ray_cone: <a class="struct" href="../../scene/ray_cone/struct.RayCone.html">RayCone</a>,
     throughput_past_first_hit: vec3&lt;f32&gt;,
     <span class="conditional-code">RESTIR</span>
     x2_position: vec3&lt;f32&gt;,
@@ -144,6 +145,10 @@ surface), x2 = first BRDF-sampled hit (the reconnection vertex).</p>
 
 <div style="margin: 8px 0;"><code>material: <a class="struct" href="../../scene/bindings/struct.ResolvedMaterial.html">ResolvedMaterial</a></code></div>
 
+
+<div style="margin: 8px 0;"><code>ray_cone: <a class="struct" href="../../scene/ray_cone/struct.RayCone.html">RayCone</a></code></div>
+<div class="comment"><p>Ray cone at the current vertex, used to filter textures.</p>
+</div>
 
 <div style="margin: 8px 0;"><code>throughput_past_first_hit: vec3&lt;f32&gt;</code></div>
 <div class="comment"><p>Throughput past x1. With ReSTIR the brdf*cos at x1 is factored out of it, see x1_brdf.</p>

@@ -101,7 +101,7 @@
 
 
 
-<a class="module" href="../../../src/bevy_solari/scene/sampling.html#105-124">Source</a>
+<a class="module" href="../../../src/bevy_solari/scene/sampling.html#107-128">Source</a>
 
 
 <pre class="code-block">
@@ -114,7 +114,8 @@
     cone_cos_inner: f32,
     cone_cos_outer: f32,
     emission_cosine_exponent: f32,
-    brdf_rays_can_hit: bool
+    brdf_rays_can_hit: bool,
+    is_directional_light: bool
 }</code>
 </pre>
 <div class="comment"><p>A point on (or direction to) a light, resolved independently of any shading point.</p>
@@ -157,6 +158,10 @@
 <div style="margin: 8px 0;"><code>brdf_rays_can_hit: bool</code></div>
 <div class="comment"><p>Whether rays can hit this light, needed for MIS between NEE and BRDF sampling.
 Only emissive meshes can be hit. Analytic lights (directional, point, spot, rect) can only be found via NEE.</p>
+</div>
+
+<div style="margin: 8px 0;"><code>is_directional_light: bool</code></div>
+<div class="comment"><p>Whether this is a sample of a directional light.</p>
 </div>
 
 

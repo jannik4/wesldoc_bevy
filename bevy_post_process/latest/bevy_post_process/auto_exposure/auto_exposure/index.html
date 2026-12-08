@@ -103,11 +103,12 @@
 
 
 <div class="comment"><p>Auto exposure</p>
-<p>This shader computes an auto exposure value for the current frame,
-which is then used as an exposure correction in the tone mapping shader.</p>
-<p>The auto exposure value is computed in two passes:</p>
+<p>This shader meters the scene's absolute luminance and moves an adapted exposure gradually
+toward it. The tone mapping shader applies the difference between the adapted exposure and the
+camera's own, so the image doesn't depend on the exposure the view was rendered with.</p>
+<p>The adapted exposure is computed in two passes:</p>
 <ul>
-<li>The compute_histogram pass calculates a histogram of the luminance values in the scene,
+<li>The compute_histogram pass calculates a histogram of the scene luminance in EV100,
 taking into account the metering mask texture. The metering mask is a grayscale texture
 that defines the areas of the screen that should be given more weight when calculating
 the average luminance value. For example, the middle area of the screen might be more important
@@ -118,7 +119,8 @@ percentage of the histogram that should be excluded when calculating the average
 is useful to avoid overexposure when you have a lot of shadows, or underexposure when you
 have a lot of bright specular reflections.</li>
 </ul>
-<p>The final target_exposure is finally used to smoothly adjust the exposure value over time.</p>
+<p>The target exposure displays that average at the compensated level, and the adapted exposure
+moves toward it over real time.</p>
 </div>
 
 
@@ -126,6 +128,42 @@ have a lot of bright specular reflections.</li>
 
 <h3 class="item-list-title">Constants</h3>
 <ul class="item-list">
+    
+    <li>
+        <div>
+            <a class="const" href="const.BIN_COUNT.html">BIN_COUNT</a>
+            
+        </div>
+        <div>
+            <div class="comment-inline"><p>The number of histogram bins; matches <code>HISTOGRAM_BIN_COUNT</code>. The first and last bins hold the
+luminance below and above the metering range, the others split the range evenly.</p>
+</div>
+        </div>
+    </li>
+    
+    <li>
+        <div>
+            <a class="const" href="const.EV100_OF_LOG2_LUMINANCE.html">EV100_OF_LOG2_LUMINANCE</a>
+            
+        </div>
+        <div>
+            <div class="comment-inline"><p>The EV100 of luminance <code>L</code> (cd/m²) is <code>log2(L) + 3</code>: a reflected-light meter at ISO 100 with
+calibration constant K = 12.5, <code>log2(L * 100 / 12.5)</code>.</p>
+</div>
+        </div>
+    </li>
+    
+    <li>
+        <div>
+            <a class="const" href="const.LOG2_EXPOSURE_SCALE.html">LOG2_EXPOSURE_SCALE</a>
+            
+        </div>
+        <div>
+            <div class="comment-inline"><p><code>log2(1.2)</code>. A camera at <code>ev100</code> stores luminance <code>L</code> as <code>L * 2^-ev100 / 1.2</code>
+(<code>Exposure::exposure</code>).</p>
+</div>
+        </div>
+    </li>
     
     <li>
         <div>
@@ -159,26 +197,6 @@ have a lot of bright specular reflections.</li>
     
     <li>
         <div>
-            <a class="var" href="var.exposure.html">exposure</a>
-            
-        </div>
-        <div>
-            
-        </div>
-    </li>
-    
-    <li>
-        <div>
-            <a class="var" href="var.globals.html">globals</a>
-            
-        </div>
-        <div>
-            
-        </div>
-    </li>
-    
-    <li>
-        <div>
             <a class="var" href="var.histogram.html">histogram</a>
             
         </div>
@@ -200,6 +218,16 @@ have a lot of bright specular reflections.</li>
     <li>
         <div>
             <a class="var" href="var.settings.html">settings</a>
+            
+        </div>
+        <div>
+            
+        </div>
+    </li>
+    
+    <li>
+        <div>
+            <a class="var" href="var.state.html">state</a>
             
         </div>
         <div>
@@ -266,6 +294,17 @@ have a lot of bright specular reflections.</li>
     
     <li>
         <div>
+            <a class="struct" href="struct.AutoExposureState.html">AutoExposureState</a>
+            
+        </div>
+        <div>
+            <div class="comment-inline"><p>The adapted exposure, persistent across frames.</p>
+</div>
+        </div>
+    </li>
+    
+    <li>
+        <div>
             <a class="struct" href="struct.CompensationCurve.html">CompensationCurve</a>
             
         </div>
@@ -283,11 +322,23 @@ have a lot of bright specular reflections.</li>
     
     <li>
         <div>
+            <a class="fn" href="fn.bin_position.html">bin_position</a>
+            
+        </div>
+        <div>
+            <div class="comment-inline"><p>The position of a histogram bin within the metering range, from 0.0 at the minimum to 1.0 at
+the maximum. The first and last bins sit at the ends, the others at their centers.</p>
+</div>
+        </div>
+    </li>
+    
+    <li>
+        <div>
             <a class="fn" href="fn.color_to_bin.html">color_to_bin</a>
             
         </div>
         <div>
-            <div class="comment-inline"><p>For a given color, return the histogram bin index</p>
+            <div class="comment-inline"><p>For a given stored color, return the histogram bin index of its scene luminance.</p>
 </div>
         </div>
     </li>

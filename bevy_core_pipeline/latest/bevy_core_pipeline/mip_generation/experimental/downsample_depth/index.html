@@ -100,7 +100,8 @@
 <div class="comment"><p>Generates a hierarchical depth buffer.
 Based on FidelityFX SPD v2.1 https://github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK/blob/d7531ae47d8b36a5d4025663e731a47a38be882f/sdk/include/FidelityFX/gpu/spd/ffx_spd.h#L528</p>
 <p><code>mip_0</code> may be of any size, but <code>mip_1</code> and down must have side lengths that
-are powers of two.</p>
+are powers of two. Only the <code>source_origin</code>/<code>source_size</code> region of <code>mip_0</code>
+is read.</p>
 </div>
 
 

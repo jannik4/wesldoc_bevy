@@ -101,33 +101,35 @@
 
 
 
-<a class="module" href="../../../src/bevy_post_process/auto_exposure/auto_exposure.html#26-37">Source</a>
+<a class="module" href="../../../src/bevy_post_process/auto_exposure/auto_exposure.html#39-54">Source</a>
 
 
 <pre class="code-block">
 <code>struct AutoExposure {
-    min_log_lum: f32,
-    inv_log_lum_range: f32,
-    log_lum_range: f32,
+    min_ev100: f32,
+    inv_ev100_range: f32,
+    ev100_range: f32,
     low_percent: f32,
     high_percent: f32,
-    speed_up: f32,
-    speed_down: f32,
+    speed_brighten: f32,
+    speed_darken: f32,
     exponential_transition_distance: f32,
     correction_min: f32,
-    correction_max: f32
+    correction_max: f32,
+    delta_time: f32,
+    pipelines_ready: u32
 }</code>
 </pre>
 
 <h2 class="item-list-title">Fields</h2>
 
-<div style="margin: 8px 0;"><code>min_log_lum: f32</code></div>
+<div style="margin: 8px 0;"><code>min_ev100: f32</code></div>
 
 
-<div style="margin: 8px 0;"><code>inv_log_lum_range: f32</code></div>
+<div style="margin: 8px 0;"><code>inv_ev100_range: f32</code></div>
 
 
-<div style="margin: 8px 0;"><code>log_lum_range: f32</code></div>
+<div style="margin: 8px 0;"><code>ev100_range: f32</code></div>
 
 
 <div style="margin: 8px 0;"><code>low_percent: f32</code></div>
@@ -136,10 +138,10 @@
 <div style="margin: 8px 0;"><code>high_percent: f32</code></div>
 
 
-<div style="margin: 8px 0;"><code>speed_up: f32</code></div>
+<div style="margin: 8px 0;"><code>speed_brighten: f32</code></div>
 
 
-<div style="margin: 8px 0;"><code>speed_down: f32</code></div>
+<div style="margin: 8px 0;"><code>speed_darken: f32</code></div>
 
 
 <div style="margin: 8px 0;"><code>exponential_transition_distance: f32</code></div>
@@ -150,6 +152,14 @@
 
 <div style="margin: 8px 0;"><code>correction_max: f32</code></div>
 
+
+<div style="margin: 8px 0;"><code>delta_time: f32</code></div>
+<div class="comment"><p>Real time since the previous frame, in seconds.</p>
+</div>
+
+<div style="margin: 8px 0;"><code>pipelines_ready: u32</code></div>
+<div class="comment"><p>Nonzero when no pipeline is waiting to compile, or the startup timeout has passed.</p>
+</div>
 
 
 

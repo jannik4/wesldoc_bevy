@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>
         
-        globals - bevy_post_process
+        BIN_COUNT - bevy_post_process
         
     </title>
 
@@ -93,7 +93,7 @@
         <div id="innerContent">
             
             <h2>
-                <a class="path" href="../../index.html">bevy_post_process</a><span>::</span><wbr><a class="path" href="../index.html">auto_exposure</a><span>::</span><wbr><a class="path" href="index.html">auto_exposure</a><span>::</span><wbr><a class="var" href="#">globals</a>
+                <a class="path" href="../../index.html">bevy_post_process</a><span>::</span><wbr><a class="path" href="../index.html">auto_exposure</a><span>::</span><wbr><a class="path" href="index.html">auto_exposure</a><span>::</span><wbr><a class="const" href="#">BIN_COUNT</a>
             </h2>
             
 
@@ -101,14 +101,15 @@
 
 
 
-<a class="module" href="../../../src/bevy_post_process/auto_exposure/auto_exposure.html#46">Source</a>
+<a class="module" href="../../../src/bevy_post_process/auto_exposure/auto_exposure.html#29">Source</a>
 
 
 <pre class="code-block">
-<code>@group(0) @binding(0)
-var&#60;uniform&#62; globals: <a class="struct" href="../../../../../bevy_render/0.20.0-dev/bevy_render/globals/struct.Globals.html">Globals</a>;</code>
+<code>const BIN_COUNT = 128;</code>
 </pre>
-
+<div class="comment"><p>The number of histogram bins; matches <code>HISTOGRAM_BIN_COUNT</code>. The first and last bins hold the
+luminance below and above the metering range, the others split the range evenly.</p>
+</div>
 
 
         </div>

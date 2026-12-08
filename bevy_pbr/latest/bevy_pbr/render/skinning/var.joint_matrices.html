@@ -101,7 +101,7 @@
 
 
 
-<a class="module" href="../../../src/bevy_pbr/render/skinning.html#4-5">Source</a>
+<a class="module" href="../../../src/bevy_pbr/render/skinning.html#13-14">Source</a>
 
 
 <div><span class="conditional">SKINNED &#38;&#38; SKINS_USE_UNIFORM_BUFFERS</span></div>
@@ -116,14 +116,14 @@ var&#60;uniform&#62; joint_matrices: <a class="struct" href="../../render/mesh_t
 <br />
 
 
-<a class="module" href="../../../src/bevy_pbr/render/skinning.html#6-7">Source</a>
+<a class="module" href="../../../src/bevy_pbr/render/skinning.html#15-16">Source</a>
 
 
 <div><span class="conditional">SKINNED &#38;&#38; !SKINS_USE_UNIFORM_BUFFERS</span></div>
 
 <pre class="code-block">
 <code>@group(2) @binding(1)
-var&#60;storage&#62; joint_matrices: array&lt;mat4x4&lt;f32&gt;&gt;;</code>
+var&#60;storage&#62; joint_matrices: <a class="struct" href="../../render/skinning/struct.Joints.html">Joints</a>;</code>
 </pre>
 
 

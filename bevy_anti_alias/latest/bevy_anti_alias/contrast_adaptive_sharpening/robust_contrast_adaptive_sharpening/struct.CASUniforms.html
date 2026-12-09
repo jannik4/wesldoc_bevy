@@ -96,18 +96,33 @@
 
 
 
-<a class="module" href="../../../src/bevy_anti_alias/contrast_adaptive_sharpening/robust_contrast_adaptive_sharpening.html#22-24">Source</a>
+<a class="module" href="../../../src/bevy_anti_alias/contrast_adaptive_sharpening/robust_contrast_adaptive_sharpening.html#22-31">Source</a>
 
 
 <pre class="code-block">
 <code>struct CASUniforms {
-    sharpness: f32
+    sharpness: f32,
+    <span class="conditional-code">SIXTEEN_BYTE_ALIGNMENT</span>
+    _webgl2_padding_0: f32,
+    <span class="conditional-code">SIXTEEN_BYTE_ALIGNMENT</span>
+    _webgl2_padding_1: f32,
+    <span class="conditional-code">SIXTEEN_BYTE_ALIGNMENT</span>
+    _webgl2_padding_2: f32
 }</code>
 </pre>
 
 <h2 class="item-list-title">Fields</h2>
 
 <div style="margin: 8px 0;"><code>sharpness: f32</code></div>
+
+
+<div style="margin: 8px 0;"><code>_webgl2_padding_0: f32</code></div>
+
+
+<div style="margin: 8px 0;"><code>_webgl2_padding_1: f32</code></div>
+
+
+<div style="margin: 8px 0;"><code>_webgl2_padding_2: f32</code></div>
 
 
 

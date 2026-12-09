@@ -3413,13 +3413,13 @@
             id="553"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >553</a>        <span class="syntax-comment syntax-comment-line">// N (normal vector)</span>
+        >553</a><span class="syntax-attribute">@<span class="syntax-attribute">if</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant">VERTEX_UVS</span> <span class="syntax-operator">&amp;&amp;</span> <span class="syntax-constant">VERTEX_TANGENTS</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span></span>
 <a
             href="#554"
             id="554"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >554</a><span class="syntax-attribute">@<span class="syntax-attribute">if</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-operator">!</span><span class="syntax-constant">LOAD_PREPASS_NORMALS</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span></span> <span class="syntax-punctuation syntax-punctuation-bracket">{</span>
+        >554</a>        <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-constant">TBN</span> <span class="syntax-operator">=</span> <span class="syntax-namespace">pbr_functions</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-function syntax-function-call">calculate_tbn_mikktspace</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">in</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">world_normal</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">in</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">world_tangent</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#555"
             id="555"
@@ -3431,13 +3431,13 @@
             id="556"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >556</a>        <span class="syntax-variable">pbr_input</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-constant">N</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">normalize</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">pbr_input</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">world_normal</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >556</a>        <span class="syntax-comment syntax-comment-line">// N (normal vector)</span>
 <a
             href="#557"
             id="557"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >557</a>        <span class="syntax-variable">pbr_input</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">clearcoat_N</span> <span class="syntax-operator">=</span> <span class="syntax-variable">pbr_input</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-constant">N</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >557</a><span class="syntax-attribute">@<span class="syntax-attribute">if</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-operator">!</span><span class="syntax-constant">LOAD_PREPASS_NORMALS</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span></span> <span class="syntax-punctuation syntax-punctuation-bracket">{</span>
 <a
             href="#558"
             id="558"
@@ -3449,835 +3449,841 @@
             id="559"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >559</a><span class="syntax-attribute">@<span class="syntax-attribute">if</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant">VERTEX_UVS</span> <span class="syntax-operator">&amp;&amp;</span> <span class="syntax-constant">VERTEX_TANGENTS</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span></span>
+        >559</a>        <span class="syntax-variable">pbr_input</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-constant">N</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">normalize</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">pbr_input</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">world_normal</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#560"
             id="560"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >560</a>        <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-constant">TBN</span> <span class="syntax-operator">=</span> <span class="syntax-namespace">pbr_functions</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-function syntax-function-call">calculate_tbn_mikktspace</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">in</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">world_normal</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">in</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">world_tangent</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >560</a>
 <a
             href="#561"
             id="561"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >561</a>
+        >561</a><span class="syntax-attribute">@<span class="syntax-attribute">if</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant">VERTEX_UVS</span> <span class="syntax-operator">&amp;&amp;</span> <span class="syntax-constant">VERTEX_TANGENTS</span> <span class="syntax-operator">&amp;&amp;</span> <span class="syntax-constant">STANDARD_MATERIAL_NORMAL_MAP</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span></span> <span class="syntax-punctuation syntax-punctuation-bracket">{</span>
 <a
             href="#562"
             id="562"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >562</a><span class="syntax-attribute">@<span class="syntax-attribute">if</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant">VERTEX_UVS</span> <span class="syntax-operator">&amp;&amp;</span> <span class="syntax-constant">VERTEX_TANGENTS</span> <span class="syntax-operator">&amp;&amp;</span> <span class="syntax-constant">STANDARD_MATERIAL_NORMAL_MAP</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span></span> <span class="syntax-punctuation syntax-punctuation-bracket">{</span>
+        >562</a>
 <a
             href="#563"
             id="563"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >563</a>
+        >563</a>        <span class="syntax-attribute">@<span class="syntax-attribute">if</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant">BINDLESS</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span></span>
 <a
             href="#564"
             id="564"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >564</a>        <span class="syntax-attribute">@<span class="syntax-attribute">if</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant">BINDLESS</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span></span>
+        >564</a>        <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">texture</span> <span class="syntax-operator">=</span> <span class="syntax-variable">bindless_textures_2d</span><span class="syntax-punctuation syntax-punctuation-bracket">[</span><span class="syntax-variable">material_indices</span><span class="syntax-punctuation syntax-punctuation-bracket">[</span><span class="syntax-variable">slot</span><span class="syntax-punctuation syntax-punctuation-bracket">]</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">normal_map_texture</span><span class="syntax-punctuation syntax-punctuation-bracket">]</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#565"
             id="565"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >565</a>        <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">texture</span> <span class="syntax-operator">=</span> <span class="syntax-variable">bindless_textures_2d</span><span class="syntax-punctuation syntax-punctuation-bracket">[</span><span class="syntax-variable">material_indices</span><span class="syntax-punctuation syntax-punctuation-bracket">[</span><span class="syntax-variable">slot</span><span class="syntax-punctuation syntax-punctuation-bracket">]</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">normal_map_texture</span><span class="syntax-punctuation syntax-punctuation-bracket">]</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >565</a>        <span class="syntax-attribute">@<span class="syntax-attribute">else</span></span>
 <a
             href="#566"
             id="566"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >566</a>        <span class="syntax-attribute">@<span class="syntax-attribute">else</span></span>
+        >566</a>        <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">texture</span> <span class="syntax-operator">=</span> <span class="syntax-namespace">pbr_bindings</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-variable">normal_map_texture</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#567"
             id="567"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >567</a>        <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">texture</span> <span class="syntax-operator">=</span> <span class="syntax-namespace">pbr_bindings</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-variable">normal_map_texture</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >567</a>        <span class="syntax-attribute">@<span class="syntax-attribute">if</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant">BINDLESS</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span></span>
 <a
             href="#568"
             id="568"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >568</a>        <span class="syntax-attribute">@<span class="syntax-attribute">if</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant">BINDLESS</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span></span>
+        >568</a>        <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">sampler_</span> <span class="syntax-operator">=</span> <span class="syntax-variable">bindless_samplers_filtering</span><span class="syntax-punctuation syntax-punctuation-bracket">[</span><span class="syntax-variable">material_indices</span><span class="syntax-punctuation syntax-punctuation-bracket">[</span><span class="syntax-variable">slot</span><span class="syntax-punctuation syntax-punctuation-bracket">]</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">normal_map_sampler</span><span class="syntax-punctuation syntax-punctuation-bracket">]</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#569"
             id="569"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >569</a>        <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">sampler_</span> <span class="syntax-operator">=</span> <span class="syntax-variable">bindless_samplers_filtering</span><span class="syntax-punctuation syntax-punctuation-bracket">[</span><span class="syntax-variable">material_indices</span><span class="syntax-punctuation syntax-punctuation-bracket">[</span><span class="syntax-variable">slot</span><span class="syntax-punctuation syntax-punctuation-bracket">]</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">normal_map_sampler</span><span class="syntax-punctuation syntax-punctuation-bracket">]</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >569</a>        <span class="syntax-attribute">@<span class="syntax-attribute">else</span></span>
 <a
             href="#570"
             id="570"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >570</a>        <span class="syntax-attribute">@<span class="syntax-attribute">else</span></span>
+        >570</a>        <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">sampler_</span> <span class="syntax-operator">=</span> <span class="syntax-namespace">pbr_bindings</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-variable">normal_map_sampler</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#571"
             id="571"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >571</a>        <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">sampler_</span> <span class="syntax-operator">=</span> <span class="syntax-namespace">pbr_bindings</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-variable">normal_map_sampler</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >571</a>        <span class="syntax-attribute">@<span class="syntax-attribute">if</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant">STANDARD_MATERIAL_NORMAL_MAP_UV_B</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span></span>
 <a
             href="#572"
             id="572"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >572</a>        <span class="syntax-attribute">@<span class="syntax-attribute">if</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant">STANDARD_MATERIAL_NORMAL_MAP_UV_B</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span></span>
+        >572</a>        <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">coords</span> <span class="syntax-operator">=</span> <span class="syntax-variable">uv_b</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#573"
             id="573"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >573</a>        <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">coords</span> <span class="syntax-operator">=</span> <span class="syntax-variable">uv_b</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >573</a>        <span class="syntax-attribute">@<span class="syntax-attribute">else</span></span>
 <a
             href="#574"
             id="574"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >574</a>        <span class="syntax-attribute">@<span class="syntax-attribute">else</span></span>
+        >574</a>        <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">coords</span> <span class="syntax-operator">=</span> <span class="syntax-variable">uv</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#575"
             id="575"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >575</a>        <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">coords</span> <span class="syntax-operator">=</span> <span class="syntax-variable">uv</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >575</a>        <span class="syntax-attribute">@<span class="syntax-attribute">if</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant">MESHLET_MESH_MATERIAL_PASS</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span></span>
 <a
             href="#576"
             id="576"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >576</a>        <span class="syntax-attribute">@<span class="syntax-attribute">if</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant">MESHLET_MESH_MATERIAL_PASS</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span></span>
+        >576</a>        <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-type">Nt</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">textureSampleGrad</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">texture</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">sampler_</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">coords</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">bias</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">ddx_uv</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">bias</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">ddy_uv</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">rgb</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#577"
             id="577"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >577</a>        <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-type">Nt</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">textureSampleGrad</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">texture</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">sampler_</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">coords</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">bias</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">ddx_uv</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">bias</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">ddy_uv</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">rgb</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >577</a>        <span class="syntax-attribute">@<span class="syntax-attribute">else</span></span>
 <a
             href="#578"
             id="578"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >578</a>        <span class="syntax-attribute">@<span class="syntax-attribute">else</span></span>
+        >578</a>        <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-type">Nt</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">textureSampleBias</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">texture</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">sampler_</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">coords</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">bias</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">mip_bias</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">rgb</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#579"
             id="579"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >579</a>        <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-type">Nt</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">textureSampleBias</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">texture</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">sampler_</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">coords</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">bias</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">mip_bias</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">rgb</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >579</a>
 <a
             href="#580"
             id="580"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >580</a>
+        >580</a>        <span class="syntax-variable">pbr_input</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-constant">N</span> <span class="syntax-operator">=</span> <span class="syntax-namespace">pbr_functions</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-function syntax-function-call">apply_normal_mapping</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span>
 <a
             href="#581"
             id="581"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >581</a>        <span class="syntax-variable">pbr_input</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-constant">N</span> <span class="syntax-operator">=</span> <span class="syntax-namespace">pbr_functions</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-function syntax-function-call">apply_normal_mapping</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span>
+        >581</a>            <span class="syntax-variable">flags</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span>
 <a
             href="#582"
             id="582"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >582</a>            <span class="syntax-variable">flags</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span>
+        >582</a>            <span class="syntax-constant">TBN</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span>
 <a
             href="#583"
             id="583"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >583</a>            <span class="syntax-constant">TBN</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span>
+        >583</a>            <span class="syntax-variable">double_sided</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span>
 <a
             href="#584"
             id="584"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >584</a>            <span class="syntax-variable">double_sided</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span>
+        >584</a>            <span class="syntax-variable">is_logically_front</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span>
 <a
             href="#585"
             id="585"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >585</a>            <span class="syntax-variable">is_logically_front</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span>
+        >585</a>            <span class="syntax-type">Nt</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span>
 <a
             href="#586"
             id="586"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >586</a>            <span class="syntax-type">Nt</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span>
+        >586</a>        <span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#587"
             id="587"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >587</a>        <span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >587</a>
 <a
             href="#588"
             id="588"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >588</a>
+        >588</a><span class="syntax-punctuation syntax-punctuation-bracket">}</span>
 <a
             href="#589"
             id="589"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >589</a><span class="syntax-punctuation syntax-punctuation-bracket">}</span>
+        >589</a>
 <a
             href="#590"
             id="590"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >590</a>
+        >590</a><span class="syntax-punctuation syntax-punctuation-bracket">}</span>
 <a
             href="#591"
             id="591"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >591</a><span class="syntax-attribute">@<span class="syntax-attribute">if</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant">VERTEX_UVS</span> <span class="syntax-operator">&amp;&amp;</span> <span class="syntax-constant">VERTEX_TANGENTS</span> <span class="syntax-operator">&amp;&amp;</span> <span class="syntax-constant">STANDARD_MATERIAL_CLEARCOAT</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span></span> <span class="syntax-punctuation syntax-punctuation-bracket">{</span>
+        >591</a>
 <a
             href="#592"
             id="592"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >592</a>
+        >592</a>        <span class="syntax-variable">pbr_input</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">clearcoat_N</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">normalize</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">pbr_input</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">world_normal</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#593"
             id="593"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >593</a>        <span class="syntax-comment syntax-comment-line">// Note: `KHR_materials_clearcoat` specifies that, if there&#39;s no</span>
+        >593</a>
 <a
             href="#594"
             id="594"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >594</a>        <span class="syntax-comment syntax-comment-line">// clearcoat normal map, we must set the normal to the mesh&#39;s normal,</span>
+        >594</a><span class="syntax-attribute">@<span class="syntax-attribute">if</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant">VERTEX_UVS</span> <span class="syntax-operator">&amp;&amp;</span> <span class="syntax-constant">VERTEX_TANGENTS</span> <span class="syntax-operator">&amp;&amp;</span> <span class="syntax-constant">STANDARD_MATERIAL_CLEARCOAT</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span></span> <span class="syntax-punctuation syntax-punctuation-bracket">{</span>
 <a
             href="#595"
             id="595"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >595</a>        <span class="syntax-comment syntax-comment-line">// and not to the main layer&#39;s bumped normal.</span>
+        >595</a>
 <a
             href="#596"
             id="596"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >596</a>
+        >596</a>        <span class="syntax-comment syntax-comment-line">// Note: `KHR_materials_clearcoat` specifies that, if there&#39;s no</span>
 <a
             href="#597"
             id="597"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >597</a><span class="syntax-attribute">@<span class="syntax-attribute">if</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant">STANDARD_MATERIAL_CLEARCOAT_NORMAL_MAP</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span></span> <span class="syntax-punctuation syntax-punctuation-bracket">{</span>
+        >597</a>        <span class="syntax-comment syntax-comment-line">// clearcoat normal map, we must set the normal to the mesh&#39;s normal,</span>
 <a
             href="#598"
             id="598"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >598</a>
+        >598</a>        <span class="syntax-comment syntax-comment-line">// and not to the main layer&#39;s bumped normal.</span>
 <a
             href="#599"
             id="599"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >599</a>        <span class="syntax-attribute">@<span class="syntax-attribute">if</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant">BINDLESS</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span></span>
+        >599</a>
 <a
             href="#600"
             id="600"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >600</a>        <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">clearcoat_texture</span> <span class="syntax-operator">=</span> <span class="syntax-variable">bindless_textures_2d</span><span class="syntax-punctuation syntax-punctuation-bracket">[</span><span class="syntax-variable">material_indices</span><span class="syntax-punctuation syntax-punctuation-bracket">[</span><span class="syntax-variable">slot</span><span class="syntax-punctuation syntax-punctuation-bracket">]</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">clearcoat_normal_texture</span><span class="syntax-punctuation syntax-punctuation-bracket">]</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >600</a><span class="syntax-attribute">@<span class="syntax-attribute">if</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant">STANDARD_MATERIAL_CLEARCOAT_NORMAL_MAP</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span></span> <span class="syntax-punctuation syntax-punctuation-bracket">{</span>
 <a
             href="#601"
             id="601"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >601</a>        <span class="syntax-attribute">@<span class="syntax-attribute">else</span></span>
+        >601</a>
 <a
             href="#602"
             id="602"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >602</a>        <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">clearcoat_texture</span> <span class="syntax-operator">=</span> <span class="syntax-namespace">pbr_bindings</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-variable">clearcoat_normal_texture</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >602</a>        <span class="syntax-attribute">@<span class="syntax-attribute">if</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant">BINDLESS</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span></span>
 <a
             href="#603"
             id="603"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >603</a>        <span class="syntax-attribute">@<span class="syntax-attribute">if</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant">BINDLESS</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span></span>
+        >603</a>        <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">clearcoat_texture</span> <span class="syntax-operator">=</span> <span class="syntax-variable">bindless_textures_2d</span><span class="syntax-punctuation syntax-punctuation-bracket">[</span><span class="syntax-variable">material_indices</span><span class="syntax-punctuation syntax-punctuation-bracket">[</span><span class="syntax-variable">slot</span><span class="syntax-punctuation syntax-punctuation-bracket">]</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">clearcoat_normal_texture</span><span class="syntax-punctuation syntax-punctuation-bracket">]</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#604"
             id="604"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >604</a>        <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">clearcoat_sampler</span> <span class="syntax-operator">=</span> <span class="syntax-variable">bindless_samplers_filtering</span><span class="syntax-punctuation syntax-punctuation-bracket">[</span><span class="syntax-variable">material_indices</span><span class="syntax-punctuation syntax-punctuation-bracket">[</span><span class="syntax-variable">slot</span><span class="syntax-punctuation syntax-punctuation-bracket">]</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">clearcoat_normal_sampler</span><span class="syntax-punctuation syntax-punctuation-bracket">]</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >604</a>        <span class="syntax-attribute">@<span class="syntax-attribute">else</span></span>
 <a
             href="#605"
             id="605"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >605</a>        <span class="syntax-attribute">@<span class="syntax-attribute">else</span></span>
+        >605</a>        <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">clearcoat_texture</span> <span class="syntax-operator">=</span> <span class="syntax-namespace">pbr_bindings</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-variable">clearcoat_normal_texture</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#606"
             id="606"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >606</a>        <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">clearcoat_sampler</span> <span class="syntax-operator">=</span> <span class="syntax-namespace">pbr_bindings</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-variable">clearcoat_normal_sampler</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >606</a>        <span class="syntax-attribute">@<span class="syntax-attribute">if</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant">BINDLESS</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span></span>
 <a
             href="#607"
             id="607"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >607</a>        <span class="syntax-attribute">@<span class="syntax-attribute">if</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant">STANDARD_MATERIAL_CLEARCOAT_NORMAL_UV_B</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span></span>
+        >607</a>        <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">clearcoat_sampler</span> <span class="syntax-operator">=</span> <span class="syntax-variable">bindless_samplers_filtering</span><span class="syntax-punctuation syntax-punctuation-bracket">[</span><span class="syntax-variable">material_indices</span><span class="syntax-punctuation syntax-punctuation-bracket">[</span><span class="syntax-variable">slot</span><span class="syntax-punctuation syntax-punctuation-bracket">]</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">clearcoat_normal_sampler</span><span class="syntax-punctuation syntax-punctuation-bracket">]</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#608"
             id="608"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >608</a>        <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">clearcoat_coords</span> <span class="syntax-operator">=</span> <span class="syntax-variable">uv_b</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >608</a>        <span class="syntax-attribute">@<span class="syntax-attribute">else</span></span>
 <a
             href="#609"
             id="609"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >609</a>        <span class="syntax-attribute">@<span class="syntax-attribute">else</span></span>
+        >609</a>        <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">clearcoat_sampler</span> <span class="syntax-operator">=</span> <span class="syntax-namespace">pbr_bindings</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-variable">clearcoat_normal_sampler</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#610"
             id="610"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >610</a>        <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">clearcoat_coords</span> <span class="syntax-operator">=</span> <span class="syntax-variable">uv</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >610</a>        <span class="syntax-attribute">@<span class="syntax-attribute">if</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant">STANDARD_MATERIAL_CLEARCOAT_NORMAL_UV_B</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span></span>
 <a
             href="#611"
             id="611"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >611</a>        <span class="syntax-attribute">@<span class="syntax-attribute">if</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant">MESHLET_MESH_MATERIAL_PASS</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span></span>
+        >611</a>        <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">clearcoat_coords</span> <span class="syntax-operator">=</span> <span class="syntax-variable">uv_b</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#612"
             id="612"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >612</a>        <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">clearcoat_Nt</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">textureSampleGrad</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">clearcoat_texture</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">clearcoat_sampler</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">clearcoat_coords</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">bias</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">ddx_uv</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">bias</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">ddy_uv</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">rgb</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >612</a>        <span class="syntax-attribute">@<span class="syntax-attribute">else</span></span>
 <a
             href="#613"
             id="613"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >613</a>        <span class="syntax-attribute">@<span class="syntax-attribute">else</span></span>
+        >613</a>        <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">clearcoat_coords</span> <span class="syntax-operator">=</span> <span class="syntax-variable">uv</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#614"
             id="614"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >614</a>        <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">clearcoat_Nt</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">textureSampleBias</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">clearcoat_texture</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">clearcoat_sampler</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">clearcoat_coords</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">bias</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">mip_bias</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">rgb</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >614</a>        <span class="syntax-attribute">@<span class="syntax-attribute">if</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant">MESHLET_MESH_MATERIAL_PASS</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span></span>
 <a
             href="#615"
             id="615"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >615</a>
+        >615</a>        <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">clearcoat_Nt</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">textureSampleGrad</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">clearcoat_texture</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">clearcoat_sampler</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">clearcoat_coords</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">bias</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">ddx_uv</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">bias</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">ddy_uv</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">rgb</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#616"
             id="616"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >616</a>        <span class="syntax-variable">pbr_input</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">clearcoat_N</span> <span class="syntax-operator">=</span> <span class="syntax-namespace">pbr_functions</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-function syntax-function-call">apply_normal_mapping</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span>
+        >616</a>        <span class="syntax-attribute">@<span class="syntax-attribute">else</span></span>
 <a
             href="#617"
             id="617"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >617</a>            <span class="syntax-variable">flags</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span>
+        >617</a>        <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">clearcoat_Nt</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">textureSampleBias</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">clearcoat_texture</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">clearcoat_sampler</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">clearcoat_coords</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">bias</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">mip_bias</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">rgb</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#618"
             id="618"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >618</a>            <span class="syntax-constant">TBN</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span>
+        >618</a>
 <a
             href="#619"
             id="619"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >619</a>            <span class="syntax-variable">double_sided</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span>
+        >619</a>        <span class="syntax-variable">pbr_input</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">clearcoat_N</span> <span class="syntax-operator">=</span> <span class="syntax-namespace">pbr_functions</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-function syntax-function-call">apply_normal_mapping</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span>
 <a
             href="#620"
             id="620"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >620</a>            <span class="syntax-variable">is_logically_front</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span>
+        >620</a>            <span class="syntax-variable">flags</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span>
 <a
             href="#621"
             id="621"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >621</a>            <span class="syntax-variable">clearcoat_Nt</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span>
+        >621</a>            <span class="syntax-constant">TBN</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span>
 <a
             href="#622"
             id="622"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >622</a>        <span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >622</a>            <span class="syntax-variable">double_sided</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span>
 <a
             href="#623"
             id="623"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >623</a>
+        >623</a>            <span class="syntax-variable">is_logically_front</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span>
 <a
             href="#624"
             id="624"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >624</a><span class="syntax-punctuation syntax-punctuation-bracket">}</span>
+        >624</a>            <span class="syntax-variable">clearcoat_Nt</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span>
 <a
             href="#625"
             id="625"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >625</a>
+        >625</a>        <span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#626"
             id="626"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >626</a><span class="syntax-punctuation syntax-punctuation-bracket">}</span>
+        >626</a>
 <a
             href="#627"
             id="627"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >627</a>
+        >627</a><span class="syntax-punctuation syntax-punctuation-bracket">}</span>
 <a
             href="#628"
             id="628"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >628</a>        <span class="syntax-comment syntax-comment-line">// Take anisotropy into account.</span>
+        >628</a>
 <a
             href="#629"
             id="629"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >629</a>        <span class="syntax-comment syntax-comment-line">//</span>
+        >629</a><span class="syntax-punctuation syntax-punctuation-bracket">}</span>
 <a
             href="#630"
             id="630"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >630</a>        <span class="syntax-comment syntax-comment-line">// This code comes from the `KHR_materials_anisotropy` spec:</span>
+        >630</a>
 <a
             href="#631"
             id="631"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >631</a>        <span class="syntax-comment syntax-comment-line">// &lt;https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_materials_anisotropy/README.md#individual-lights&gt;</span>
+        >631</a>        <span class="syntax-comment syntax-comment-line">// Take anisotropy into account.</span>
 <a
             href="#632"
             id="632"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >632</a><span class="syntax-attribute">@<span class="syntax-attribute">if</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant">PBR_ANISOTROPY_TEXTURE_SUPPORTED</span> <span class="syntax-operator">&amp;&amp;</span> <span class="syntax-constant">VERTEX_TANGENTS</span> <span class="syntax-operator">&amp;&amp;</span> <span class="syntax-constant">STANDARD_MATERIAL_ANISOTROPY</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span></span> <span class="syntax-punctuation syntax-punctuation-bracket">{</span>
+        >632</a>        <span class="syntax-comment syntax-comment-line">//</span>
 <a
             href="#633"
             id="633"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >633</a>
+        >633</a>        <span class="syntax-comment syntax-comment-line">// This code comes from the `KHR_materials_anisotropy` spec:</span>
 <a
             href="#634"
             id="634"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >634</a><span class="syntax-attribute">@<span class="syntax-attribute">if</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant">BINDLESS</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span></span>
+        >634</a>        <span class="syntax-comment syntax-comment-line">// &lt;https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_materials_anisotropy/README.md#individual-lights&gt;</span>
 <a
             href="#635"
             id="635"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >635</a>        <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">var</span> <span class="syntax-variable">anisotropy_strength</span> <span class="syntax-operator">=</span>
+        >635</a><span class="syntax-attribute">@<span class="syntax-attribute">if</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant">PBR_ANISOTROPY_TEXTURE_SUPPORTED</span> <span class="syntax-operator">&amp;&amp;</span> <span class="syntax-constant">VERTEX_TANGENTS</span> <span class="syntax-operator">&amp;&amp;</span> <span class="syntax-constant">STANDARD_MATERIAL_ANISOTROPY</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span></span> <span class="syntax-punctuation syntax-punctuation-bracket">{</span>
 <a
             href="#636"
             id="636"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >636</a>                <span class="syntax-namespace">pbr_bindings</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-variable">material_array</span><span class="syntax-punctuation syntax-punctuation-bracket">[</span><span class="syntax-variable">material_indices</span><span class="syntax-punctuation syntax-punctuation-bracket">[</span><span class="syntax-variable">slot</span><span class="syntax-punctuation syntax-punctuation-bracket">]</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">material</span><span class="syntax-punctuation syntax-punctuation-bracket">]</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">anisotropy_strength</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >636</a>
 <a
             href="#637"
             id="637"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >637</a><span class="syntax-attribute">@<span class="syntax-attribute">else</span></span>
+        >637</a><span class="syntax-attribute">@<span class="syntax-attribute">if</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant">BINDLESS</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span></span>
 <a
             href="#638"
             id="638"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >638</a>        <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">var</span> <span class="syntax-variable">anisotropy_strength</span> <span class="syntax-operator">=</span> <span class="syntax-namespace">pbr_bindings</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-variable">material</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">anisotropy_strength</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >638</a>        <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">var</span> <span class="syntax-variable">anisotropy_strength</span> <span class="syntax-operator">=</span>
 <a
             href="#639"
             id="639"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >639</a><span class="syntax-attribute">@<span class="syntax-attribute">if</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant">BINDLESS</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span></span>
+        >639</a>                <span class="syntax-namespace">pbr_bindings</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-variable">material_array</span><span class="syntax-punctuation syntax-punctuation-bracket">[</span><span class="syntax-variable">material_indices</span><span class="syntax-punctuation syntax-punctuation-bracket">[</span><span class="syntax-variable">slot</span><span class="syntax-punctuation syntax-punctuation-bracket">]</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">material</span><span class="syntax-punctuation syntax-punctuation-bracket">]</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">anisotropy_strength</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#640"
             id="640"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >640</a>        <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">var</span> <span class="syntax-variable">anisotropy_direction</span> <span class="syntax-operator">=</span>
+        >640</a><span class="syntax-attribute">@<span class="syntax-attribute">else</span></span>
 <a
             href="#641"
             id="641"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >641</a>                <span class="syntax-namespace">pbr_bindings</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-variable">material_array</span><span class="syntax-punctuation syntax-punctuation-bracket">[</span><span class="syntax-variable">material_indices</span><span class="syntax-punctuation syntax-punctuation-bracket">[</span><span class="syntax-variable">slot</span><span class="syntax-punctuation syntax-punctuation-bracket">]</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">material</span><span class="syntax-punctuation syntax-punctuation-bracket">]</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">anisotropy_rotation</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >641</a>        <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">var</span> <span class="syntax-variable">anisotropy_strength</span> <span class="syntax-operator">=</span> <span class="syntax-namespace">pbr_bindings</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-variable">material</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">anisotropy_strength</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#642"
             id="642"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >642</a><span class="syntax-attribute">@<span class="syntax-attribute">else</span></span>
+        >642</a><span class="syntax-attribute">@<span class="syntax-attribute">if</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant">BINDLESS</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span></span>
 <a
             href="#643"
             id="643"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >643</a>        <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">var</span> <span class="syntax-variable">anisotropy_direction</span> <span class="syntax-operator">=</span> <span class="syntax-namespace">pbr_bindings</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-variable">material</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">anisotropy_rotation</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >643</a>        <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">var</span> <span class="syntax-variable">anisotropy_direction</span> <span class="syntax-operator">=</span>
 <a
             href="#644"
             id="644"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >644</a>
+        >644</a>                <span class="syntax-namespace">pbr_bindings</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-variable">material_array</span><span class="syntax-punctuation syntax-punctuation-bracket">[</span><span class="syntax-variable">material_indices</span><span class="syntax-punctuation syntax-punctuation-bracket">[</span><span class="syntax-variable">slot</span><span class="syntax-punctuation syntax-punctuation-bracket">]</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">material</span><span class="syntax-punctuation syntax-punctuation-bracket">]</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">anisotropy_rotation</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#645"
             id="645"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >645</a>        <span class="syntax-comment syntax-comment-line">// Adjust based on the anisotropy map if there is one.</span>
+        >645</a><span class="syntax-attribute">@<span class="syntax-attribute">else</span></span>
 <a
             href="#646"
             id="646"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >646</a>        <span class="syntax-keyword syntax-keyword-control syntax-keyword-control-conditional">if</span> <span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">flags</span> <span class="syntax-operator">&amp;</span> <span class="syntax-namespace">pbr_types</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-constant">STANDARD_MATERIAL_FLAGS_ANISOTROPY_TEXTURE_BIT</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span> <span class="syntax-operator">!=</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-integer">0u</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span> <span class="syntax-punctuation syntax-punctuation-bracket">{</span>
+        >646</a>        <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">var</span> <span class="syntax-variable">anisotropy_direction</span> <span class="syntax-operator">=</span> <span class="syntax-namespace">pbr_bindings</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-variable">material</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">anisotropy_rotation</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#647"
             id="647"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >647</a>            <span class="syntax-attribute">@<span class="syntax-attribute">if</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant">BINDLESS</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span></span>
+        >647</a>
 <a
             href="#648"
             id="648"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >648</a>            <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">texture</span> <span class="syntax-operator">=</span> <span class="syntax-variable">bindless_textures_2d</span><span class="syntax-punctuation syntax-punctuation-bracket">[</span><span class="syntax-variable">material_indices</span><span class="syntax-punctuation syntax-punctuation-bracket">[</span><span class="syntax-variable">slot</span><span class="syntax-punctuation syntax-punctuation-bracket">]</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">anisotropy_texture</span><span class="syntax-punctuation syntax-punctuation-bracket">]</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >648</a>        <span class="syntax-comment syntax-comment-line">// Adjust based on the anisotropy map if there is one.</span>
 <a
             href="#649"
             id="649"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >649</a>            <span class="syntax-attribute">@<span class="syntax-attribute">else</span></span>
+        >649</a>        <span class="syntax-keyword syntax-keyword-control syntax-keyword-control-conditional">if</span> <span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">flags</span> <span class="syntax-operator">&amp;</span> <span class="syntax-namespace">pbr_types</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-constant">STANDARD_MATERIAL_FLAGS_ANISOTROPY_TEXTURE_BIT</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span> <span class="syntax-operator">!=</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-integer">0u</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span> <span class="syntax-punctuation syntax-punctuation-bracket">{</span>
 <a
             href="#650"
             id="650"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >650</a>            <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">texture</span> <span class="syntax-operator">=</span> <span class="syntax-namespace">pbr_bindings</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-variable">anisotropy_texture</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >650</a>            <span class="syntax-attribute">@<span class="syntax-attribute">if</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant">BINDLESS</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span></span>
 <a
             href="#651"
             id="651"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >651</a>            <span class="syntax-attribute">@<span class="syntax-attribute">if</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant">BINDLESS</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span></span>
+        >651</a>            <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">texture</span> <span class="syntax-operator">=</span> <span class="syntax-variable">bindless_textures_2d</span><span class="syntax-punctuation syntax-punctuation-bracket">[</span><span class="syntax-variable">material_indices</span><span class="syntax-punctuation syntax-punctuation-bracket">[</span><span class="syntax-variable">slot</span><span class="syntax-punctuation syntax-punctuation-bracket">]</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">anisotropy_texture</span><span class="syntax-punctuation syntax-punctuation-bracket">]</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#652"
             id="652"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >652</a>            <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">sampler_</span> <span class="syntax-operator">=</span> <span class="syntax-variable">bindless_samplers_filtering</span><span class="syntax-punctuation syntax-punctuation-bracket">[</span><span class="syntax-variable">material_indices</span><span class="syntax-punctuation syntax-punctuation-bracket">[</span><span class="syntax-variable">slot</span><span class="syntax-punctuation syntax-punctuation-bracket">]</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">anisotropy_sampler</span><span class="syntax-punctuation syntax-punctuation-bracket">]</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >652</a>            <span class="syntax-attribute">@<span class="syntax-attribute">else</span></span>
 <a
             href="#653"
             id="653"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >653</a>            <span class="syntax-attribute">@<span class="syntax-attribute">else</span></span>
+        >653</a>            <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">texture</span> <span class="syntax-operator">=</span> <span class="syntax-namespace">pbr_bindings</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-variable">anisotropy_texture</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#654"
             id="654"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >654</a>            <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">sampler_</span> <span class="syntax-operator">=</span> <span class="syntax-namespace">pbr_bindings</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-variable">anisotropy_sampler</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >654</a>            <span class="syntax-attribute">@<span class="syntax-attribute">if</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant">BINDLESS</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span></span>
 <a
             href="#655"
             id="655"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >655</a>            <span class="syntax-attribute">@<span class="syntax-attribute">if</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant">STANDARD_MATERIAL_ANISOTROPY_UV_B</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span></span>
+        >655</a>            <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">sampler_</span> <span class="syntax-operator">=</span> <span class="syntax-variable">bindless_samplers_filtering</span><span class="syntax-punctuation syntax-punctuation-bracket">[</span><span class="syntax-variable">material_indices</span><span class="syntax-punctuation syntax-punctuation-bracket">[</span><span class="syntax-variable">slot</span><span class="syntax-punctuation syntax-punctuation-bracket">]</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">anisotropy_sampler</span><span class="syntax-punctuation syntax-punctuation-bracket">]</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#656"
             id="656"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >656</a>            <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">coords</span> <span class="syntax-operator">=</span> <span class="syntax-variable">uv_b</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >656</a>            <span class="syntax-attribute">@<span class="syntax-attribute">else</span></span>
 <a
             href="#657"
             id="657"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >657</a>            <span class="syntax-attribute">@<span class="syntax-attribute">else</span></span>
+        >657</a>            <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">sampler_</span> <span class="syntax-operator">=</span> <span class="syntax-namespace">pbr_bindings</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-variable">anisotropy_sampler</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#658"
             id="658"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >658</a>            <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">coords</span> <span class="syntax-operator">=</span> <span class="syntax-variable">uv</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >658</a>            <span class="syntax-attribute">@<span class="syntax-attribute">if</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant">STANDARD_MATERIAL_ANISOTROPY_UV_B</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span></span>
 <a
             href="#659"
             id="659"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >659</a>            <span class="syntax-attribute">@<span class="syntax-attribute">if</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant">MESHLET_MESH_MATERIAL_PASS</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span></span>
+        >659</a>            <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">coords</span> <span class="syntax-operator">=</span> <span class="syntax-variable">uv_b</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#660"
             id="660"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >660</a>            <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">anisotropy_texel</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">textureSampleGrad</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">texture</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">sampler_</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">coords</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">bias</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">ddx_uv</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">bias</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">ddy_uv</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">rgb</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >660</a>            <span class="syntax-attribute">@<span class="syntax-attribute">else</span></span>
 <a
             href="#661"
             id="661"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >661</a>            <span class="syntax-attribute">@<span class="syntax-attribute">else</span></span>
+        >661</a>            <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">coords</span> <span class="syntax-operator">=</span> <span class="syntax-variable">uv</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#662"
             id="662"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >662</a>            <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">anisotropy_texel</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">textureSampleBias</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">texture</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">sampler_</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">coords</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">bias</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">mip_bias</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">rgb</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >662</a>            <span class="syntax-attribute">@<span class="syntax-attribute">if</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant">MESHLET_MESH_MATERIAL_PASS</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span></span>
 <a
             href="#663"
             id="663"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >663</a>
+        >663</a>            <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">anisotropy_texel</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">textureSampleGrad</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">texture</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">sampler_</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">coords</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">bias</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">ddx_uv</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">bias</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">ddy_uv</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">rgb</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#664"
             id="664"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >664</a>            <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">anisotropy_direction_from_texture</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">normalize</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">anisotropy_texel</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">rg</span> <span class="syntax-operator">*</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">2.0</span> <span class="syntax-operator">-</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">1.0</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >664</a>            <span class="syntax-attribute">@<span class="syntax-attribute">else</span></span>
 <a
             href="#665"
             id="665"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >665</a>            <span class="syntax-comment syntax-comment-line">// Rotate by the anisotropy direction.</span>
+        >665</a>            <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">anisotropy_texel</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">textureSampleBias</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">texture</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">sampler_</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">coords</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">bias</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">mip_bias</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">rgb</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#666"
             id="666"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >666</a>            <span class="syntax-variable">anisotropy_direction</span> <span class="syntax-operator">=</span>
+        >666</a>
 <a
             href="#667"
             id="667"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >667</a>                <span class="syntax-function syntax-function-call">mat2x2</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">anisotropy_direction</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">xy</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">anisotropy_direction</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">yx</span> <span class="syntax-operator">*</span> <span class="syntax-function syntax-function-call">vec2</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-operator">-</span><span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">1.0</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">1.0</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span> <span class="syntax-operator">*</span>
+        >667</a>            <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">anisotropy_direction_from_texture</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">normalize</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">anisotropy_texel</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">rg</span> <span class="syntax-operator">*</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">2.0</span> <span class="syntax-operator">-</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">1.0</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#668"
             id="668"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >668</a>                <span class="syntax-variable">anisotropy_direction_from_texture</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >668</a>            <span class="syntax-comment syntax-comment-line">// Rotate by the anisotropy direction.</span>
 <a
             href="#669"
             id="669"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >669</a>            <span class="syntax-variable">anisotropy_strength</span> <span class="syntax-operator">*=</span> <span class="syntax-variable">anisotropy_texel</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">b</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >669</a>            <span class="syntax-variable">anisotropy_direction</span> <span class="syntax-operator">=</span>
 <a
             href="#670"
             id="670"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >670</a>        <span class="syntax-punctuation syntax-punctuation-bracket">}</span>
+        >670</a>                <span class="syntax-function syntax-function-call">mat2x2</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">anisotropy_direction</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">xy</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">anisotropy_direction</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">yx</span> <span class="syntax-operator">*</span> <span class="syntax-function syntax-function-call">vec2</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-operator">-</span><span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">1.0</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">1.0</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span> <span class="syntax-operator">*</span>
 <a
             href="#671"
             id="671"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >671</a>
+        >671</a>                <span class="syntax-variable">anisotropy_direction_from_texture</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#672"
             id="672"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >672</a>        <span class="syntax-variable">pbr_input</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">anisotropy_strength</span> <span class="syntax-operator">=</span> <span class="syntax-variable">anisotropy_strength</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >672</a>            <span class="syntax-variable">anisotropy_strength</span> <span class="syntax-operator">*=</span> <span class="syntax-variable">anisotropy_texel</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">b</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#673"
             id="673"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >673</a>
+        >673</a>        <span class="syntax-punctuation syntax-punctuation-bracket">}</span>
 <a
             href="#674"
             id="674"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >674</a>        <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">anisotropy_T</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">normalize</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant">TBN</span> <span class="syntax-operator">*</span> <span class="syntax-function syntax-function-call">vec3</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">anisotropy_direction</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">0.0</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >674</a>
 <a
             href="#675"
             id="675"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >675</a>        <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">anisotropy_B</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">normalize</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-function syntax-function-call">cross</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">pbr_input</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">world_normal</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">anisotropy_T</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >675</a>        <span class="syntax-variable">pbr_input</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">anisotropy_strength</span> <span class="syntax-operator">=</span> <span class="syntax-variable">anisotropy_strength</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#676"
             id="676"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >676</a>        <span class="syntax-variable">pbr_input</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">anisotropy_T</span> <span class="syntax-operator">=</span> <span class="syntax-variable">anisotropy_T</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >676</a>
 <a
             href="#677"
             id="677"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >677</a>        <span class="syntax-variable">pbr_input</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">anisotropy_B</span> <span class="syntax-operator">=</span> <span class="syntax-variable">anisotropy_B</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >677</a>        <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">anisotropy_T</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">normalize</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant">TBN</span> <span class="syntax-operator">*</span> <span class="syntax-function syntax-function-call">vec3</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">anisotropy_direction</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">0.0</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#678"
             id="678"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >678</a>
+        >678</a>        <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">anisotropy_B</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">normalize</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-function syntax-function-call">cross</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">pbr_input</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">world_normal</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">anisotropy_T</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#679"
             id="679"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >679</a><span class="syntax-punctuation syntax-punctuation-bracket">}</span>
+        >679</a>        <span class="syntax-variable">pbr_input</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">anisotropy_T</span> <span class="syntax-operator">=</span> <span class="syntax-variable">anisotropy_T</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#680"
             id="680"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >680</a>
+        >680</a>        <span class="syntax-variable">pbr_input</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">anisotropy_B</span> <span class="syntax-operator">=</span> <span class="syntax-variable">anisotropy_B</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#681"
             id="681"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >681</a><span class="syntax-punctuation syntax-punctuation-bracket">}</span>
+        >681</a>
 <a
             href="#682"
             id="682"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >682</a>
+        >682</a><span class="syntax-punctuation syntax-punctuation-bracket">}</span>
 <a
             href="#683"
             id="683"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >683</a><span class="syntax-comment syntax-comment-line">// TODO: Meshlet support</span>
+        >683</a>
 <a
             href="#684"
             id="684"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >684</a><span class="syntax-attribute">@<span class="syntax-attribute">if</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant">LIGHTMAP</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span></span> <span class="syntax-punctuation syntax-punctuation-bracket">{</span>
+        >684</a><span class="syntax-comment syntax-comment-line">// TODO: Meshlet support</span>
 <a
             href="#685"
             id="685"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >685</a>
+        >685</a><span class="syntax-attribute">@<span class="syntax-attribute">if</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant">LIGHTMAP</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span></span> <span class="syntax-punctuation syntax-punctuation-bracket">{</span>
 <a
             href="#686"
             id="686"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >686</a><span class="syntax-attribute">@<span class="syntax-attribute">if</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant">BINDLESS</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span></span>
+        >686</a>
 <a
             href="#687"
             id="687"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >687</a>        <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">lightmap_exposure</span> <span class="syntax-operator">=</span>
+        >687</a><span class="syntax-attribute">@<span class="syntax-attribute">if</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant">BINDLESS</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span></span>
 <a
             href="#688"
             id="688"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >688</a>                <span class="syntax-namespace">pbr_bindings</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-variable">material_array</span><span class="syntax-punctuation syntax-punctuation-bracket">[</span><span class="syntax-variable">material_indices</span><span class="syntax-punctuation syntax-punctuation-bracket">[</span><span class="syntax-variable">slot</span><span class="syntax-punctuation syntax-punctuation-bracket">]</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">material</span><span class="syntax-punctuation syntax-punctuation-bracket">]</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">lightmap_exposure</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >688</a>        <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">lightmap_exposure</span> <span class="syntax-operator">=</span>
 <a
             href="#689"
             id="689"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >689</a><span class="syntax-attribute">@<span class="syntax-attribute">else</span></span>
+        >689</a>                <span class="syntax-namespace">pbr_bindings</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-variable">material_array</span><span class="syntax-punctuation syntax-punctuation-bracket">[</span><span class="syntax-variable">material_indices</span><span class="syntax-punctuation syntax-punctuation-bracket">[</span><span class="syntax-variable">slot</span><span class="syntax-punctuation syntax-punctuation-bracket">]</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">material</span><span class="syntax-punctuation syntax-punctuation-bracket">]</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">lightmap_exposure</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#690"
             id="690"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >690</a>        <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">lightmap_exposure</span> <span class="syntax-operator">=</span> <span class="syntax-namespace">pbr_bindings</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-variable">material</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">lightmap_exposure</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >690</a><span class="syntax-attribute">@<span class="syntax-attribute">else</span></span>
 <a
             href="#691"
             id="691"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >691</a>
+        >691</a>        <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">lightmap_exposure</span> <span class="syntax-operator">=</span> <span class="syntax-namespace">pbr_bindings</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-variable">material</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">lightmap_exposure</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#692"
             id="692"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >692</a>        <span class="syntax-variable">pbr_input</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">lightmap_light</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">lightmap</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">in</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">uv_b</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">lightmap_exposure</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">in</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">instance_index</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >692</a>
 <a
             href="#693"
             id="693"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >693</a><span class="syntax-punctuation syntax-punctuation-bracket">}</span>
+        >693</a>        <span class="syntax-variable">pbr_input</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">lightmap_light</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">lightmap</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">in</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">uv_b</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">lightmap_exposure</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">in</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">instance_index</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#694"
             id="694"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >694</a>    <span class="syntax-punctuation syntax-punctuation-bracket">}</span>
+        >694</a><span class="syntax-punctuation syntax-punctuation-bracket">}</span>
 <a
             href="#695"
             id="695"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >695</a>
+        >695</a>    <span class="syntax-punctuation syntax-punctuation-bracket">}</span>
 <a
             href="#696"
             id="696"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >696</a>    <span class="syntax-keyword syntax-keyword-control syntax-keyword-control-return">return</span> <span class="syntax-variable">pbr_input</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >696</a>
 <a
             href="#697"
             id="697"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >697</a><span class="syntax-punctuation syntax-punctuation-bracket">}</span></code>
+        >697</a>    <span class="syntax-keyword syntax-keyword-control syntax-keyword-control-return">return</span> <span class="syntax-variable">pbr_input</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+<a
+            href="#698"
+            id="698"
+            class="line-number line-number-digits-3"
+            data-nosnippet
+        >698</a><span class="syntax-punctuation syntax-punctuation-bracket">}</span></code>
 </pre>
 
         </div>

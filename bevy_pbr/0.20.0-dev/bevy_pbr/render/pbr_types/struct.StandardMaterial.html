@@ -101,7 +101,7 @@
 
 
 
-<a class="module" href="../../../src/bevy_pbr/render/pbr_types.html#3-30">Source</a>
+<a class="module" href="../../../src/bevy_pbr/render/pbr_types.html#3-31">Source</a>
 
 
 <pre class="code-block">
@@ -129,7 +129,8 @@
     max_parallax_layer_count: f32,
     lightmap_exposure: f32,
     max_relief_mapping_search_steps: u32,
-    deferred_lighting_pass_id: u32
+    deferred_lighting_pass_id: u32,
+    normal_map_scale: f32
 }</code>
 </pre>
 
@@ -208,6 +209,9 @@
 <div style="margin: 8px 0;"><code>deferred_lighting_pass_id: u32</code></div>
 <div class="comment"><p>ID for specifying which deferred lighting pass should be used for rendering this material, if any.</p>
 </div>
+
+<div style="margin: 8px 0;"><code>normal_map_scale: f32</code></div>
+
 
 
 

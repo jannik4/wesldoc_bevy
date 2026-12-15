@@ -143,7 +143,7 @@
             id="8"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >8</a><span class="syntax-keyword syntax-keyword-control syntax-keyword-control-import">import</span> <span class="syntax-namespace">package</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-namespace">realtime</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-namespace">initial_path</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-punctuation syntax-punctuation-bracket">{</span><span class="syntax-namespace">generate_initial_path</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-type">InitialSamplingResult</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-namespace">nee_probability</span><span class="syntax-punctuation syntax-punctuation-bracket">}</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >8</a><span class="syntax-keyword syntax-keyword-control syntax-keyword-control-import">import</span> <span class="syntax-namespace">package</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-namespace">realtime</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-namespace">initial_path</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-punctuation syntax-punctuation-bracket">{</span><span class="syntax-namespace">generate_initial_path</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-namespace">nee_probability</span><span class="syntax-punctuation syntax-punctuation-bracket">}</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#9"
             id="9"
@@ -155,7 +155,7 @@
             id="10"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >10</a><span class="syntax-keyword syntax-keyword-control syntax-keyword-control-import">import</span> <span class="syntax-namespace">package</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-namespace">scene</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-namespace">sampling</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-punctuation syntax-punctuation-bracket">{</span><span class="syntax-namespace">balance_heuristic</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-namespace">calculate_resolved_light_contribution</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-namespace">isinf</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-namespace">isnan</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-type">LightSample</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-constant">NULL_LIGHT_ID</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-namespace">power_heuristic</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-namespace">resolve_light_sample</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-type">ResolvedLightSample</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-namespace">trace_visibility</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-namespace">trace_visibility_previous_frame</span><span class="syntax-punctuation syntax-punctuation-bracket">}</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >10</a><span class="syntax-keyword syntax-keyword-control syntax-keyword-control-import">import</span> <span class="syntax-namespace">package</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-namespace">scene</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-namespace">sampling</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-punctuation syntax-punctuation-bracket">{</span><span class="syntax-namespace">balance_heuristic</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-namespace">calculate_resolved_light_contribution</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-namespace">isinf</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-namespace">isnan</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-namespace">local_light_count</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-constant">NULL_LIGHT_ID</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-namespace">power_heuristic</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-namespace">resolve_light_sample</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-type">ResolvedLightSample</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-namespace">trace_visibility</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-namespace">trace_visibility_previous_frame</span><span class="syntax-punctuation syntax-punctuation-bracket">}</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#11"
             id="11"
@@ -2141,235 +2141,229 @@
             id="341"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >341</a>            <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">light_count</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">arrayLength</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-operator">&amp;</span><span class="syntax-variable">light_sources</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >341</a>            <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">selection_pdf</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">f32</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">constants</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">primary_local_light_samples</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span> <span class="syntax-operator">/</span> <span class="syntax-function syntax-function-call">f32</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-function syntax-function-call">local_light_count</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#342"
             id="342"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >342</a>            <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">inverse_solid_angle_pdf</span> <span class="syntax-operator">=</span> <span class="syntax-variable">light_contribution</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">inverse_solid_angle_pdf</span> <span class="syntax-operator">*</span> <span class="syntax-function syntax-function-call">f32</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">light_count</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >342</a>            <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">p_nee</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">nee_probability</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">material</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#343"
             id="343"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >343</a>            <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">p_nee</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">nee_probability</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">material</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >343</a>            <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">p_nee_strategy</span> <span class="syntax-operator">=</span> <span class="syntax-variable">selection_pdf</span> <span class="syntax-operator">*</span> <span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">1.0</span> <span class="syntax-operator">/</span> <span class="syntax-variable">light_contribution</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">inverse_solid_angle_pdf</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span> <span class="syntax-operator">*</span> <span class="syntax-variable">p_nee</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#344"
             id="344"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >344</a>            <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">p_nee_strategy</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">f32</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">constants</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">primary_di_samples</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span> <span class="syntax-operator">*</span> <span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">1.0</span> <span class="syntax-operator">/</span> <span class="syntax-variable">inverse_solid_angle_pdf</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span> <span class="syntax-operator">*</span> <span class="syntax-variable">p_nee</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >344</a>            <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">p_brdf_at_nee</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">brdf_pdf</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">wo</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">light_contribution</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">wi</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">world_normal</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">material</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-type">F_ab</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#345"
             id="345"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >345</a>            <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">p_brdf_at_nee</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">brdf_pdf</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">wo</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">light_contribution</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">wi</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">world_normal</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">material</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-type">F_ab</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >345</a>            <span class="syntax-variable">nee_mis_weight</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">power_heuristic</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">p_nee_strategy</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">p_brdf_at_nee</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#346"
             id="346"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >346</a>            <span class="syntax-variable">nee_mis_weight</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">power_heuristic</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">p_nee_strategy</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">p_brdf_at_nee</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >346</a>        <span class="syntax-punctuation syntax-punctuation-bracket">}</span>
 <a
             href="#347"
             id="347"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >347</a>        <span class="syntax-punctuation syntax-punctuation-bracket">}</span>
+        >347</a>
 <a
             href="#348"
             id="348"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >348</a>
+        >348</a>        <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">brdf_radiance</span> <span class="syntax-operator">=</span> <span class="syntax-variable">light_contribution</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">radiance</span> <span class="syntax-operator">*</span> <span class="syntax-function syntax-function-call">evaluate_brdf</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">wo</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">light_contribution</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">wi</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">world_normal</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">material</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-type">F_ab</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span> <span class="syntax-operator">*</span> <span class="syntax-variable">nee_mis_weight</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#349"
             id="349"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >349</a>        <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">brdf_radiance</span> <span class="syntax-operator">=</span> <span class="syntax-variable">light_contribution</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">radiance</span> <span class="syntax-operator">*</span> <span class="syntax-function syntax-function-call">evaluate_brdf</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">wo</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">light_contribution</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">wi</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">world_normal</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">material</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-type">F_ab</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span> <span class="syntax-operator">*</span> <span class="syntax-variable">nee_mis_weight</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >349</a>        <span class="syntax-keyword syntax-keyword-control syntax-keyword-control-return">return</span> <span class="syntax-function syntax-function-call">ReservoirContribution</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">brdf_radiance</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-function syntax-function-call">luminance</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">brdf_radiance</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">resolved</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">world_position</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#350"
             id="350"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >350</a>        <span class="syntax-keyword syntax-keyword-control syntax-keyword-control-return">return</span> <span class="syntax-function syntax-function-call">ReservoirContribution</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">brdf_radiance</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-function syntax-function-call">luminance</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">brdf_radiance</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">resolved</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">world_position</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >350</a>    <span class="syntax-punctuation syntax-punctuation-bracket">}</span> <span class="syntax-keyword syntax-keyword-control syntax-keyword-control-conditional">else</span> <span class="syntax-keyword syntax-keyword-control syntax-keyword-control-conditional">if</span> <span class="syntax-function syntax-function-call">any</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">reservoir</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">radiance</span> <span class="syntax-operator">!=</span> <span class="syntax-function syntax-function-call">vec3</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">0.0</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span> <span class="syntax-punctuation syntax-punctuation-bracket">{</span>
 <a
             href="#351"
             id="351"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >351</a>    <span class="syntax-punctuation syntax-punctuation-bracket">}</span> <span class="syntax-keyword syntax-keyword-control syntax-keyword-control-conditional">else</span> <span class="syntax-keyword syntax-keyword-control syntax-keyword-control-conditional">if</span> <span class="syntax-function syntax-function-call">any</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">reservoir</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">radiance</span> <span class="syntax-operator">!=</span> <span class="syntax-function syntax-function-call">vec3</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">0.0</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span> <span class="syntax-punctuation syntax-punctuation-bracket">{</span>
+        >351</a>        <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">delta</span> <span class="syntax-operator">=</span> <span class="syntax-variable">reservoir</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">sample_point_world_position</span> <span class="syntax-operator">-</span> <span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">world_position</span> <span class="syntax-operator">+</span> <span class="syntax-variable">world_normal</span> <span class="syntax-operator">*</span> <span class="syntax-constant">RAY_T_MIN</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#352"
             id="352"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >352</a>        <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">delta</span> <span class="syntax-operator">=</span> <span class="syntax-variable">reservoir</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">sample_point_world_position</span> <span class="syntax-operator">-</span> <span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">world_position</span> <span class="syntax-operator">+</span> <span class="syntax-variable">world_normal</span> <span class="syntax-operator">*</span> <span class="syntax-constant">RAY_T_MIN</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >352</a>        <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">sample_distance</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">length</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">delta</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#353"
             id="353"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >353</a>        <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">sample_distance</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">length</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">delta</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >353</a>        <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">wi</span> <span class="syntax-operator">=</span> <span class="syntax-variable">delta</span> <span class="syntax-operator">/</span> <span class="syntax-variable">sample_distance</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#354"
             id="354"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >354</a>        <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">wi</span> <span class="syntax-operator">=</span> <span class="syntax-variable">delta</span> <span class="syntax-operator">/</span> <span class="syntax-variable">sample_distance</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >354</a>        <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">var</span> <span class="syntax-variable">brdf_radiance</span> <span class="syntax-operator">=</span> <span class="syntax-variable">reservoir</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">radiance</span> <span class="syntax-operator">*</span> <span class="syntax-function syntax-function-call">evaluate_brdf</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">wo</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">wi</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">world_normal</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">material</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-type">F_ab</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#355"
             id="355"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >355</a>        <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">var</span> <span class="syntax-variable">brdf_radiance</span> <span class="syntax-operator">=</span> <span class="syntax-variable">reservoir</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">radiance</span> <span class="syntax-operator">*</span> <span class="syntax-function syntax-function-call">evaluate_brdf</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">wo</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">wi</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">world_normal</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">material</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-type">F_ab</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >355</a>
 <a
             href="#356"
             id="356"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >356</a>
+        >356</a>        <span class="syntax-comment syntax-comment-line">// Bounce-0 BRDF-emissive sample (directly-visible light). The seed field carries the light</span>
 <a
             href="#357"
             id="357"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >357</a>        <span class="syntax-comment syntax-comment-line">// Bounce-0 BRDF-emissive sample (directly-visible light). The seed field carries the light</span>
+        >357</a>        <span class="syntax-comment syntax-comment-line">// triangle&#39;s bitcast area pdf, and the stored radiance is the raw emission. Rebuild the MIS</span>
 <a
             href="#358"
             id="358"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >358</a>        <span class="syntax-comment syntax-comment-line">// triangle&#39;s bitcast area pdf, and the stored radiance is the raw emission. Rebuild the MIS</span>
+        >358</a>        <span class="syntax-comment syntax-comment-line">// weight against this surface&#39;s NEE strategy, the dual of nee_mis_weight above and a mirror</span>
 <a
             href="#359"
             id="359"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >359</a>        <span class="syntax-comment syntax-comment-line">// weight against this surface&#39;s NEE strategy, the dual of nee_mis_weight above and a mirror</span>
+        >359</a>        <span class="syntax-comment syntax-comment-line">// of the emissive candidate in generate_initial_path.</span>
 <a
             href="#360"
             id="360"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >360</a>        <span class="syntax-comment syntax-comment-line">// of the emissive candidate in generate_initial_path.</span>
+        >360</a>        <span class="syntax-keyword syntax-keyword-control syntax-keyword-control-conditional">if</span> <span class="syntax-variable">reservoir</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">light_sample</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">seed</span> <span class="syntax-operator">!=</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-integer">0u</span> <span class="syntax-punctuation syntax-punctuation-bracket">{</span>
 <a
             href="#361"
             id="361"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >361</a>        <span class="syntax-keyword syntax-keyword-control syntax-keyword-control-conditional">if</span> <span class="syntax-variable">reservoir</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">light_sample</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">seed</span> <span class="syntax-operator">!=</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-integer">0u</span> <span class="syntax-punctuation syntax-punctuation-bracket">{</span>
+        >361</a>            <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">area_pdf</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">bitcast</span><span class="syntax-punctuation">&lt;<span class="syntax-variable">f32</span>&gt;</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">reservoir</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">light_sample</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">seed</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#362"
             id="362"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >362</a>            <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">area_pdf</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">bitcast</span><span class="syntax-punctuation">&lt;<span class="syntax-variable">f32</span>&gt;</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">reservoir</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">light_sample</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">seed</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >362</a>            <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">light_normal</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">octahedral_decode</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">reservoir</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">sample_point_world_normal</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#363"
             id="363"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >363</a>            <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">light_normal</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">octahedral_decode</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">reservoir</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">sample_point_world_normal</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >363</a>            <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">cos_theta_light</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">dot</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-operator">-</span><span class="syntax-variable">wi</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">light_normal</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#364"
             id="364"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >364</a>            <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">cos_theta_light</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">dot</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-operator">-</span><span class="syntax-variable">wi</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">light_normal</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >364</a>            <span class="syntax-keyword syntax-keyword-control syntax-keyword-control-conditional">if</span> <span class="syntax-variable">cos_theta_light</span> <span class="syntax-operator">&lt;=</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">0.0</span> <span class="syntax-punctuation syntax-punctuation-bracket">{</span>
 <a
             href="#365"
             id="365"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >365</a>            <span class="syntax-keyword syntax-keyword-control syntax-keyword-control-conditional">if</span> <span class="syntax-variable">cos_theta_light</span> <span class="syntax-operator">&lt;=</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">0.0</span> <span class="syntax-punctuation syntax-punctuation-bracket">{</span>
+        >365</a>                <span class="syntax-variable">brdf_radiance</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">vec3</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">0.0</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#366"
             id="366"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >366</a>                <span class="syntax-variable">brdf_radiance</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">vec3</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">0.0</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >366</a>            <span class="syntax-punctuation syntax-punctuation-bracket">}</span> <span class="syntax-keyword syntax-keyword-control syntax-keyword-control-conditional">else</span> <span class="syntax-punctuation syntax-punctuation-bracket">{</span>
 <a
             href="#367"
             id="367"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >367</a>            <span class="syntax-punctuation syntax-punctuation-bracket">}</span> <span class="syntax-keyword syntax-keyword-control syntax-keyword-control-conditional">else</span> <span class="syntax-punctuation syntax-punctuation-bracket">{</span>
+        >367</a>                <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">p_light</span> <span class="syntax-operator">=</span> <span class="syntax-variable">area_pdf</span> <span class="syntax-operator">*</span> <span class="syntax-variable">sample_distance</span> <span class="syntax-operator">*</span> <span class="syntax-variable">sample_distance</span> <span class="syntax-operator">/</span> <span class="syntax-variable">cos_theta_light</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#368"
             id="368"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >368</a>                <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">p_light</span> <span class="syntax-operator">=</span> <span class="syntax-variable">area_pdf</span> <span class="syntax-operator">*</span> <span class="syntax-variable">sample_distance</span> <span class="syntax-operator">*</span> <span class="syntax-variable">sample_distance</span> <span class="syntax-operator">/</span> <span class="syntax-variable">cos_theta_light</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >368</a>                <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">p_nee</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">nee_probability</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">material</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#369"
             id="369"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >369</a>                <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">p_nee</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">nee_probability</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">material</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >369</a>                <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">p_brdf</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">brdf_pdf</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">wo</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">wi</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">world_normal</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">material</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-type">F_ab</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#370"
             id="370"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >370</a>                <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">p_brdf</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">brdf_pdf</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">wo</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">wi</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">world_normal</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">material</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-type">F_ab</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >370</a>                <span class="syntax-variable">brdf_radiance</span> <span class="syntax-operator">*=</span> <span class="syntax-function syntax-function-call">power_heuristic</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">p_brdf</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">p_light</span> <span class="syntax-operator">*</span> <span class="syntax-variable">p_nee</span> <span class="syntax-operator">*</span> <span class="syntax-function syntax-function-call">f32</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">constants</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">primary_local_light_samples</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#371"
             id="371"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >371</a>                <span class="syntax-variable">brdf_radiance</span> <span class="syntax-operator">*=</span> <span class="syntax-function syntax-function-call">power_heuristic</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">p_brdf</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">p_light</span> <span class="syntax-operator">*</span> <span class="syntax-variable">p_nee</span> <span class="syntax-operator">*</span> <span class="syntax-function syntax-function-call">f32</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">constants</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">primary_di_samples</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >371</a>            <span class="syntax-punctuation syntax-punctuation-bracket">}</span>
 <a
             href="#372"
             id="372"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >372</a>            <span class="syntax-punctuation syntax-punctuation-bracket">}</span>
+        >372</a>        <span class="syntax-punctuation syntax-punctuation-bracket">}</span>
 <a
             href="#373"
             id="373"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >373</a>        <span class="syntax-punctuation syntax-punctuation-bracket">}</span>
+        >373</a>
 <a
             href="#374"
             id="374"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >374</a>
+        >374</a>        <span class="syntax-keyword syntax-keyword-control syntax-keyword-control-return">return</span> <span class="syntax-function syntax-function-call">ReservoirContribution</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">brdf_radiance</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-function syntax-function-call">luminance</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">brdf_radiance</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-function syntax-function-call">vec4</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">reservoir</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">sample_point_world_position</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">1.0</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#375"
             id="375"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >375</a>        <span class="syntax-keyword syntax-keyword-control syntax-keyword-control-return">return</span> <span class="syntax-function syntax-function-call">ReservoirContribution</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">brdf_radiance</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-function syntax-function-call">luminance</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">brdf_radiance</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-function syntax-function-call">vec4</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">reservoir</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">sample_point_world_position</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">1.0</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >375</a>    <span class="syntax-punctuation syntax-punctuation-bracket">}</span> <span class="syntax-keyword syntax-keyword-control syntax-keyword-control-conditional">else</span> <span class="syntax-punctuation syntax-punctuation-bracket">{</span>
 <a
             href="#376"
             id="376"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >376</a>    <span class="syntax-punctuation syntax-punctuation-bracket">}</span> <span class="syntax-keyword syntax-keyword-control syntax-keyword-control-conditional">else</span> <span class="syntax-punctuation syntax-punctuation-bracket">{</span>
+        >376</a>        <span class="syntax-keyword syntax-keyword-control syntax-keyword-control-return">return</span> <span class="syntax-function syntax-function-call">ReservoirContribution</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-function syntax-function-call">vec3</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">0.0</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">0.0</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-function syntax-function-call">vec4</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">reservoir</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">sample_point_world_position</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">1.0</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#377"
             id="377"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >377</a>        <span class="syntax-keyword syntax-keyword-control syntax-keyword-control-return">return</span> <span class="syntax-function syntax-function-call">ReservoirContribution</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-function syntax-function-call">vec3</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">0.0</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">0.0</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-function syntax-function-call">vec4</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">reservoir</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">sample_point_world_position</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-constant syntax-constant-numeric syntax-constant-numeric-float">1.0</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >377</a>    <span class="syntax-punctuation syntax-punctuation-bracket">}</span>
 <a
             href="#378"
             id="378"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >378</a>    <span class="syntax-punctuation syntax-punctuation-bracket">}</span>
-<a
-            href="#379"
-            id="379"
-            class="line-number line-number-digits-3"
-            data-nosnippet
-        >379</a><span class="syntax-punctuation syntax-punctuation-bracket">}</span></code>
+        >378</a><span class="syntax-punctuation syntax-punctuation-bracket">}</span></code>
 </pre>
 
         </div>

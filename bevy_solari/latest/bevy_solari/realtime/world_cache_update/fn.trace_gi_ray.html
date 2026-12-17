@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>
         
-        random_emissive_light_pdf - bevy_solari
+        trace_gi_ray - bevy_solari
         
     </title>
 
@@ -93,7 +93,7 @@
         <div id="innerContent">
             
             <h2>
-                <a class="path" href="../../index.html">bevy_solari</a><span>::</span><wbr><a class="path" href="../index.html">scene</a><span>::</span><wbr><a class="path" href="index.html">sampling</a><span>::</span><wbr><a class="fn" href="#">random_emissive_light_pdf</a>
+                <a class="path" href="../../index.html">bevy_solari</a><span>::</span><wbr><a class="path" href="../index.html">realtime</a><span>::</span><wbr><a class="path" href="index.html">world_cache_update</a><span>::</span><wbr><a class="fn" href="#">trace_gi_ray</a>
             </h2>
             
 
@@ -101,10 +101,15 @@
 
 
 
-<a class="module" href="../../../src/bevy_solari/scene/sampling.html#154-158">Source</a>
+<a class="module" href="../../../src/bevy_solari/realtime/world_cache_update.html#127-156">Source</a>
 
 
-<pre class="code-block"><code>fn random_emissive_light_pdf(hit: <a class="struct" href="../../scene/bindings/struct.ResolvedRayHitFull.html">ResolvedRayHitFull</a>, ray_distance: f32, NdotV: f32) -> f32</code>
+<pre class="code-block"><code>fn trace_gi_ray(
+    world_position: vec3&lt;f32&gt;, 
+    world_normal: vec3&lt;f32&gt;, 
+    cell_index: u32, 
+    rng: ptr&lt;function, u32&gt;
+) -> vec3&lt;f32&gt;</code>
 </pre>
 
 

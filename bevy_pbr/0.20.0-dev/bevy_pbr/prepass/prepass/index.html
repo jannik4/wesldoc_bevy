@@ -122,7 +122,7 @@
         <div>
             <a class="fn" href="fn.fragment.html">fragment</a>
             
-            <span class="conditional-inline">PREPASS_FRAGMENT</span>
+            <span class="conditional-inline">PREPASS_FRAGMENT || (VISIBILITY_RANGE_DITHER &#38;&#38; !PREPASS_FRAGMENT)</span>
             
         </div>
         <div>
@@ -176,6 +176,8 @@
     <li class="feature">MORPH_TARGETS</li>
     
     <li class="feature">PREPASS_FRAGMENT</li>
+    
+    <li class="feature">VISIBILITY_RANGE_DITHER</li>
     
 </ul>
 

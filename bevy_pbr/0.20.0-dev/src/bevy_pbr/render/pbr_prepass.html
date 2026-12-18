@@ -1055,13 +1055,43 @@
             id="160"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >160</a>    <span class="syntax-namespace">pbr_prepass_functions</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-function">prepass_sample_color_and_alpha_discard</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">in</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >160</a>    <span class="syntax-comment syntax-comment-line">// If we&#39;re in the crossfade section of a visibility range, conditionally</span>
 <a
             href="#161"
             id="161"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >161</a><span class="syntax-punctuation syntax-punctuation-bracket">}</span></code>
+        >161</a>    <span class="syntax-comment syntax-comment-line">// discard the fragment according to the visibility pattern.</span>
+<a
+            href="#162"
+            id="162"
+            class="line-number line-number-digits-3"
+            data-nosnippet
+        >162</a><span class="syntax-attribute">@<span class="syntax-attribute">if</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant">VISIBILITY_RANGE_DITHER</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span></span>
+<a
+            href="#163"
+            id="163"
+            class="line-number line-number-digits-3"
+            data-nosnippet
+        >163</a>    <span class="syntax-namespace">pbr_functions</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-function">visibility_range_dither</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">in</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">position</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">in</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">visibility_range_dither</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+<a
+            href="#164"
+            id="164"
+            class="line-number line-number-digits-3"
+            data-nosnippet
+        >164</a>
+<a
+            href="#165"
+            id="165"
+            class="line-number line-number-digits-3"
+            data-nosnippet
+        >165</a>    <span class="syntax-namespace">pbr_prepass_functions</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-function">prepass_sample_color_and_alpha_discard</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">in</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+<a
+            href="#166"
+            id="166"
+            class="line-number line-number-digits-3"
+            data-nosnippet
+        >166</a><span class="syntax-punctuation syntax-punctuation-bracket">}</span></code>
 </pre>
 
         </div>

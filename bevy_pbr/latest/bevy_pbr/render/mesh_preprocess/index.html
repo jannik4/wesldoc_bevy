@@ -154,7 +154,7 @@ respectively.</p>
         <div>
             <a class="var" href="var.immediates.html">immediates</a>
             
-            <span class="conditional-inline">OCCLUSION_CULLING</span>
+            <span class="conditional-inline">(OCCLUSION_CULLING &#38;&#38; UNIFORM_IMMEDIATES) || (OCCLUSION_CULLING &#38;&#38; !(OCCLUSION_CULLING &#38;&#38; UNIFORM_IMMEDIATES))</span>
             
         </div>
         <div>
@@ -344,6 +344,8 @@ preprocessing phase.</p>
     <li class="feature">LATE_PHASE</li>
     
     <li class="feature">OCCLUSION_CULLING</li>
+    
+    <li class="feature">UNIFORM_IMMEDIATES</li>
     
 </ul>
 

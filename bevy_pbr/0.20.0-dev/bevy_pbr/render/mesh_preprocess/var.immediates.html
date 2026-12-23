@@ -104,7 +104,22 @@
 <a class="module" href="../../../src/bevy_pbr/render/mesh_preprocess.html#125-126">Source</a>
 
 
-<div><span class="conditional">OCCLUSION_CULLING</span></div>
+<div><span class="conditional">OCCLUSION_CULLING &#38;&#38; UNIFORM_IMMEDIATES</span></div>
+
+<pre class="code-block">
+<code>@group(1) @binding(0)
+var&#60;uniform&#62; immediates: <a class="struct" href="../../render/mesh_preprocess/struct.Immediates.html">Immediates</a>;</code>
+</pre>
+
+
+
+<br />
+
+
+<a class="module" href="../../../src/bevy_pbr/render/mesh_preprocess.html#127-128">Source</a>
+
+
+<div><span class="conditional">OCCLUSION_CULLING &#38;&#38; !(OCCLUSION_CULLING &#38;&#38; UNIFORM_IMMEDIATES)</span></div>
 
 <pre class="code-block">
 <code>var&#60;immediate&#62; immediates: <a class="struct" href="../../render/mesh_preprocess/struct.Immediates.html">Immediates</a>;</code>

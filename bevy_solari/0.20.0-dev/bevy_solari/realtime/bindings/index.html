@@ -126,6 +126,18 @@
     
     <li>
         <div>
+            <a class="var" href="var.denoiser_depth.html">denoiser_depth</a>
+            
+            <span class="conditional-inline">DENOISER_GUIDE_BUFFERS</span>
+            
+        </div>
+        <div>
+            
+        </div>
+    </li>
+    
+    <li>
+        <div>
             <a class="var" href="var.depth_buffer.html">depth_buffer</a>
             
         </div>
@@ -138,19 +150,7 @@
         <div>
             <a class="var" href="var.diffuse_albedo.html">diffuse_albedo</a>
             
-            <span class="conditional-inline">DLSS_RR_GUIDE_BUFFERS</span>
-            
-        </div>
-        <div>
-            
-        </div>
-    </li>
-    
-    <li>
-        <div>
-            <a class="var" href="var.dlss_rr_depth.html">dlss_rr_depth</a>
-            
-            <span class="conditional-inline">DLSS_RR_GUIDE_BUFFERS</span>
+            <span class="conditional-inline">DENOISER_GUIDE_BUFFERS</span>
             
         </div>
         <div>
@@ -202,7 +202,7 @@
         <div>
             <a class="var" href="var.normal_roughness.html">normal_roughness</a>
             
-            <span class="conditional-inline">DLSS_RR_GUIDE_BUFFERS</span>
+            <span class="conditional-inline">DENOISER_GUIDE_BUFFERS</span>
             
         </div>
         <div>
@@ -246,6 +246,42 @@
     
     <li>
         <div>
+            <a class="var" href="var.psr_records_a.html">psr_records_a</a>
+            
+            <span class="conditional-inline">DENOISER_GUIDE_BUFFERS</span>
+            
+        </div>
+        <div>
+            
+        </div>
+    </li>
+    
+    <li>
+        <div>
+            <a class="var" href="var.psr_records_b.html">psr_records_b</a>
+            
+            <span class="conditional-inline">DENOISER_GUIDE_BUFFERS</span>
+            
+        </div>
+        <div>
+            
+        </div>
+    </li>
+    
+    <li>
+        <div>
+            <a class="var" href="var.psr_records_c.html">psr_records_c</a>
+            
+            <span class="conditional-inline">DENOISER_GUIDE_BUFFERS</span>
+            
+        </div>
+        <div>
+            
+        </div>
+    </li>
+    
+    <li>
+        <div>
             <a class="var" href="var.reservoirs_a.html">reservoirs_a</a>
             
             <span class="conditional-inline">RESTIR</span>
@@ -272,7 +308,7 @@
         <div>
             <a class="var" href="var.specular_albedo.html">specular_albedo</a>
             
-            <span class="conditional-inline">DLSS_RR_GUIDE_BUFFERS</span>
+            <span class="conditional-inline">DENOISER_GUIDE_BUFFERS</span>
             
         </div>
         <div>
@@ -284,7 +320,7 @@
         <div>
             <a class="var" href="var.specular_motion_vectors.html">specular_motion_vectors</a>
             
-            <span class="conditional-inline">DLSS_RR_GUIDE_BUFFERS</span>
+            <span class="conditional-inline">DENOISER_GUIDE_BUFFERS</span>
             
         </div>
         <div>
@@ -328,6 +364,45 @@
 
 <h3 class="item-list-title">Structs</h3>
 <ul class="item-list">
+    
+    <li>
+        <div>
+            <a class="struct" href="struct.PsrRecordA.html">PsrRecordA</a>
+            
+            <span class="conditional-inline">DENOISER_GUIDE_BUFFERS</span>
+            
+        </div>
+        <div>
+            <div class="comment-inline"><p>Where a mirror chain ended</p>
+</div>
+        </div>
+    </li>
+    
+    <li>
+        <div>
+            <a class="struct" href="struct.PsrRecordB.html">PsrRecordB</a>
+            
+            <span class="conditional-inline">DENOISER_GUIDE_BUFFERS</span>
+            
+        </div>
+        <div>
+            <div class="comment-inline"><p>Mirror chain past the primary surface</p>
+</div>
+        </div>
+    </li>
+    
+    <li>
+        <div>
+            <a class="struct" href="struct.PsrRecordC.html">PsrRecordC</a>
+            
+            <span class="conditional-inline">DENOISER_GUIDE_BUFFERS</span>
+            
+        </div>
+        <div>
+            <div class="comment-inline"><p>Material at the hit</p>
+</div>
+        </div>
+    </li>
     
     <li>
         <div>
@@ -420,7 +495,7 @@ state. Field order and types must match <code>SolariLightingUniforms</code> in <
 <h3 class="item-list-title">Translate-time features</h3>
 <ul class="item-list">
     
-    <li class="feature">DLSS_RR_GUIDE_BUFFERS</li>
+    <li class="feature">DENOISER_GUIDE_BUFFERS</li>
     
     <li class="feature">MOTION_VECTORS_READ_WRITE</li>
     

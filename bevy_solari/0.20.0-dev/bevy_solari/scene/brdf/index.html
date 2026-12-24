@@ -118,6 +118,17 @@
     
     <li>
         <div>
+            <a class="struct" href="struct.BrdfEvalContext.html">BrdfEvalContext</a>
+            
+        </div>
+        <div>
+            <div class="comment-inline"><p>The parts of <code>evaluate_brdf</code> that only depend on the shading point, meant for RIS.</p>
+</div>
+        </div>
+    </li>
+    
+    <li>
+        <div>
             <a class="struct" href="struct.EvaluateAndSampleBrdfResult.html">EvaluateAndSampleBrdfResult</a>
             
         </div>
@@ -156,11 +167,32 @@
     
     <li>
         <div>
+            <a class="fn" href="fn.brdf_eval_context.html">brdf_eval_context</a>
+            
+        </div>
+        <div>
+            
+        </div>
+    </li>
+    
+    <li>
+        <div>
             <a class="fn" href="fn.brdf_pdf.html">brdf_pdf</a>
             
         </div>
         <div>
             
+        </div>
+    </li>
+    
+    <li>
+        <div>
+            <a class="fn" href="fn.cosine_eval_context.html">cosine_eval_context</a>
+            
+        </div>
+        <div>
+            <div class="comment-inline"><p>Evaluates to <code>dot(world_normal, wi)</code>, for weighting light by cosine alone</p>
+</div>
         </div>
     </li>
     
@@ -186,7 +218,7 @@
     
     <li>
         <div>
-            <a class="fn" href="fn.evaluate_diffuse_brdf.html">evaluate_diffuse_brdf</a>
+            <a class="fn" href="fn.evaluate_brdf_with_context.html">evaluate_brdf_with_context</a>
             
         </div>
         <div>
@@ -196,21 +228,12 @@
     
     <li>
         <div>
-            <a class="fn" href="fn.evaluate_specular_brdf.html">evaluate_specular_brdf</a>
+            <a class="fn" href="fn.evaluate_mirror_brdf.html">evaluate_mirror_brdf</a>
             
         </div>
         <div>
-            
-        </div>
-    </li>
-    
-    <li>
-        <div>
-            <a class="fn" href="fn.fresnel.html">fresnel</a>
-            
-        </div>
-        <div>
-            
+            <div class="comment-inline"><p>Specular delta lobe of a mirror. Only call this when <code>material.roughness &lt;= MIRROR_ROUGHNESS_THRESHOLD</code>.</p>
+</div>
         </div>
     </li>
     
@@ -221,6 +244,17 @@
         </div>
         <div>
             <div class="comment-inline"><p>Hemispherical reflectance of each lobe</p>
+</div>
+        </div>
+    </li>
+    
+    <li>
+        <div>
+            <a class="fn" href="fn.specular_fraction.html">specular_fraction</a>
+            
+        </div>
+        <div>
+            <div class="comment-inline"><p>Share of a surface's total reflectance that leaves through the specular lobe, in 0..1.</p>
 </div>
         </div>
     </li>

@@ -120,36 +120,6 @@
         </div>
     </li>
     
-    <li>
-        <div>
-            <a class="const" href="const.RECONNECTION_FOOTPRINT_KAPPA.html">RECONNECTION_FOOTPRINT_KAPPA</a>
-            
-        </div>
-        <div>
-            
-        </div>
-    </li>
-    
-    <li>
-        <div>
-            <a class="const" href="const.RECONNECTION_RELAX_DISTANCE.html">RECONNECTION_RELAX_DISTANCE</a>
-            
-        </div>
-        <div>
-            
-        </div>
-    </li>
-    
-    <li>
-        <div>
-            <a class="const" href="const.RECONNECTION_ROUGHNESS_MIN.html">RECONNECTION_ROUGHNESS_MIN</a>
-            
-        </div>
-        <div>
-            
-        </div>
-    </li>
-    
 </ul>
 
 
@@ -160,16 +130,6 @@
 
 <h3 class="item-list-title">Structs</h3>
 <ul class="item-list">
-    
-    <li>
-        <div>
-            <a class="struct" href="struct.DiSample.html">DiSample</a>
-            
-        </div>
-        <div>
-            
-        </div>
-    </li>
     
     <li>
         <div>
@@ -184,11 +144,12 @@
     
     <li>
         <div>
-            <a class="struct" href="struct.LightRisState.html">LightRisState</a>
+            <a class="struct" href="struct.NeeSample.html">NeeSample</a>
             
         </div>
         <div>
-            
+            <div class="comment-inline"><p>NEE contribution before its shadow ray, and the light sample position to trace the shadow ray to</p>
+</div>
         </div>
     </li>
     
@@ -213,49 +174,18 @@ surface), x2 = first BRDF-sampled hit (the reconnection vertex).</p>
     
     <li>
         <div>
-            <a class="fn" href="fn.add_light_ris_candidate.html">add_light_ris_candidate</a>
+            <a class="fn" href="fn.emissive_hit_mis_weight.html">emissive_hit_mis_weight</a>
             
         </div>
         <div>
-            
-        </div>
-    </li>
-    
-    <li>
-        <div>
-            <a class="fn" href="fn.generate_emissive_candidate.html">generate_emissive_candidate</a>
-            
-        </div>
-        <div>
-            
-        </div>
-    </li>
-    
-    <li>
-        <div>
-            <a class="fn" href="fn.generate_environment_map_light_candidate.html">generate_environment_map_light_candidate</a>
-            
-            <span class="conditional-inline">RESTIR</span>
-            
-        </div>
-        <div>
-            
+            <div class="comment-inline"><p>MIS weight of a BRDF ray hitting an emissive surface, against NEE</p>
+</div>
         </div>
     </li>
     
     <li>
         <div>
             <a class="fn" href="fn.generate_initial_path.html">generate_initial_path</a>
-            
-        </div>
-        <div>
-            
-        </div>
-    </li>
-    
-    <li>
-        <div>
-            <a class="fn" href="fn.generate_nee_candidate.html">generate_nee_candidate</a>
             
         </div>
         <div>
@@ -289,40 +219,11 @@ Pure dielectrics always run NEE.</p>
     
     <li>
         <div>
-            <a class="fn" href="fn.reconnection_reusable.html">reconnection_reusable</a>
-            
-            <span class="conditional-inline">RESTIR</span>
+            <a class="fn" href="fn.sample_nee.html">sample_nee</a>
             
         </div>
         <div>
-            <div class="comment-inline"><p>ReSTIR PT Enhanced: Algorithmic Advances for Faster and More Robust ReSTIR Path Tracing
-Section 4 (sorta)
-https://research.nvidia.com/labs/rtr/publication/lin2026restirptenhanced/lin2026restirptenhanced.pdf</p>
-</div>
-        </div>
-    </li>
-    
-    <li>
-        <div>
-            <a class="fn" href="fn.resample_reconnection_candidate.html">resample_reconnection_candidate</a>
-            
-            <span class="conditional-inline">RESTIR</span>
-            
-        </div>
-        <div>
-            <div class="comment-inline"><p>Resample radiance arriving at x1 through the reconnection vertex x2. <code>L_at_reconnection</code> excludes the
-brdf*cos at x1, which is re-applied at shade time from whichever pixel ends up reusing the candidate.</p>
-</div>
-        </div>
-    </li>
-    
-    <li>
-        <div>
-            <a class="fn" href="fn.sample_light_ris.html">sample_light_ris</a>
-            
-        </div>
-        <div>
-            <div class="comment-inline"><p>RIS over the directional and local light candidates, see <code>LightCandidateSplit</code>.</p>
+            <div class="comment-inline"><p>NEE without ReSTIR. The shadow ray is traced later by <code>trace_nee_shadow_ray</code>.</p>
 </div>
         </div>
     </li>
@@ -339,14 +240,11 @@ brdf*cos at x1, which is re-applied at shade time from whichever pixel ends up r
     
     <li>
         <div>
-            <a class="fn" href="fn.x1_lobe_reusable.html">x1_lobe_reusable</a>
-            
-            <span class="conditional-inline">RESTIR</span>
+            <a class="fn" href="fn.trace_nee_shadow_ray.html">trace_nee_shadow_ray</a>
             
         </div>
         <div>
-            <div class="comment-inline"><p>Whether the lobe sampled at x1 is wide enough for its candidates to be reused by neighbors.</p>
-</div>
+            
         </div>
     </li>
     

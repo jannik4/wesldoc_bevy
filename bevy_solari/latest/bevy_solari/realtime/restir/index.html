@@ -113,6 +113,36 @@
     
     <li>
         <div>
+            <a class="const" href="const.RECONNECTION_FOOTPRINT_KAPPA.html">RECONNECTION_FOOTPRINT_KAPPA</a>
+            
+        </div>
+        <div>
+            
+        </div>
+    </li>
+    
+    <li>
+        <div>
+            <a class="const" href="const.RECONNECTION_RELAX_DISTANCE.html">RECONNECTION_RELAX_DISTANCE</a>
+            
+        </div>
+        <div>
+            
+        </div>
+    </li>
+    
+    <li>
+        <div>
+            <a class="const" href="const.RECONNECTION_ROUGHNESS_MIN.html">RECONNECTION_ROUGHNESS_MIN</a>
+            
+        </div>
+        <div>
+            
+        </div>
+    </li>
+    
+    <li>
+        <div>
             <a class="const" href="const.SPATIAL_REUSE_RADIUS_PIXELS.html">SPATIAL_REUSE_RADIUS_PIXELS</a>
             
         </div>
@@ -171,7 +201,71 @@
     
     <li>
         <div>
+            <a class="fn" href="fn.capture_x2.html">capture_x2</a>
+            
+        </div>
+        <div>
+            <div class="comment-inline"><p>Bounce 0 only</p>
+</div>
+        </div>
+    </li>
+    
+    <li>
+        <div>
             <a class="fn" href="fn.empty_material.html">empty_material</a>
+            
+        </div>
+        <div>
+            
+        </div>
+    </li>
+    
+    <li>
+        <div>
+            <a class="fn" href="fn.factor_out_x1_brdf.html">factor_out_x1_brdf</a>
+            
+        </div>
+        <div>
+            <div class="comment-inline"><p>Bounce 0 only. The brdf<em>cos at x1 is applied at shade time, so move it from the throughput into x1_brdf.
+This leaves 1/pdf in the throughput (or 1/specular_weight for mirrors, avoiding the 1/INF = 0 that would
+kill mirror GI). Later bounces keep the full brdf</em>cos/pdf for L_at_reconnection.</p>
+</div>
+        </div>
+    </li>
+    
+    <li>
+        <div>
+            <a class="fn" href="fn.finish_initial_reservoir.html">finish_initial_reservoir</a>
+            
+        </div>
+        <div>
+            
+        </div>
+    </li>
+    
+    <li>
+        <div>
+            <a class="fn" href="fn.generate_emissive_candidate.html">generate_emissive_candidate</a>
+            
+        </div>
+        <div>
+            
+        </div>
+    </li>
+    
+    <li>
+        <div>
+            <a class="fn" href="fn.generate_environment_map_light_candidate.html">generate_environment_map_light_candidate</a>
+            
+        </div>
+        <div>
+            
+        </div>
+    </li>
+    
+    <li>
+        <div>
+            <a class="fn" href="fn.generate_nee_candidate.html">generate_nee_candidate</a>
             
         </div>
         <div>
@@ -191,7 +285,7 @@
     
     <li>
         <div>
-            <a class="fn" href="fn.initial.html">initial</a>
+            <a class="fn" href="fn.init_restir_path_state.html">init_restir_path_state</a>
             
         </div>
         <div>
@@ -241,6 +335,31 @@
     
     <li>
         <div>
+            <a class="fn" href="fn.reconnection_reusable.html">reconnection_reusable</a>
+            
+        </div>
+        <div>
+            <div class="comment-inline"><p>ReSTIR PT Enhanced: Algorithmic Advances for Faster and More Robust ReSTIR Path Tracing
+Section 4 (sorta)
+https://research.nvidia.com/labs/rtr/publication/lin2026restirptenhanced/lin2026restirptenhanced.pdf</p>
+</div>
+        </div>
+    </li>
+    
+    <li>
+        <div>
+            <a class="fn" href="fn.resample_reconnection_candidate.html">resample_reconnection_candidate</a>
+            
+        </div>
+        <div>
+            <div class="comment-inline"><p>Resample radiance arriving at x1 through the reconnection vertex x2. <code>L_at_reconnection</code> excludes the
+brdf*cos at x1, which is re-applied at shade time from whichever pixel ends up reusing the candidate.</p>
+</div>
+        </div>
+    </li>
+    
+    <li>
+        <div>
             <a class="fn" href="fn.reservoir_contribution.html">reservoir_contribution</a>
             
         </div>
@@ -251,21 +370,12 @@
     
     <li>
         <div>
-            <a class="fn" href="fn.spatial_and_shade.html">spatial_and_shade</a>
+            <a class="fn" href="fn.x1_lobe_reusable.html">x1_lobe_reusable</a>
             
         </div>
         <div>
-            
-        </div>
-    </li>
-    
-    <li>
-        <div>
-            <a class="fn" href="fn.temporal.html">temporal</a>
-            
-        </div>
-        <div>
-            
+            <div class="comment-inline"><p>Whether the lobe sampled at x1 is wide enough for its candidates to be reused by neighbors.</p>
+</div>
         </div>
     </li>
     

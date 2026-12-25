@@ -101,15 +101,15 @@
 
 
 
-<a class="module" href="../../../src/bevy_pbr/render/pbr_lighting.html#145-151">Source</a>
+<a class="module" href="../../../src/bevy_pbr/render/pbr_lighting.html#145-152">Source</a>
 
 
-<pre class="code-block"><code>fn D_GGX(roughness: f32, NdotH: f32) -> f32</code>
+<pre class="code-block"><code>fn D_GGX(roughness: f32, NdotH: f32, NxH: vec3&lt;f32&gt;) -> f32</code>
 </pre>
 <div class="comment"><p>Normal distribution function (specular D)
 Based on https://google.github.io/filament/Filament.md.html#citation-walter07</p>
 <p>D_GGX(h,α) = α^2 / { π ((n⋅h)^2 (α2−1) + 1)^2 }</p>
-<p>Simple implementation, has precision problems when using fp16 instead of fp32
+<p>Uses |n⨯h|^2 = 1 - (n⋅h)^2, because the right side loses most of its precision at low roughness
 see https://google.github.io/filament/Filament.md.html#listing_speculardfp16</p>
 </div>
 

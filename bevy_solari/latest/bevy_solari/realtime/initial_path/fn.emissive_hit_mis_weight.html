@@ -101,13 +101,12 @@
 
 
 
-<a class="module" href="../../../src/bevy_solari/realtime/initial_path.html#261-265">Source</a>
+<a class="module" href="../../../src/bevy_solari/realtime/initial_path.html#262-265">Source</a>
 
 
 <pre class="code-block"><code>fn emissive_hit_mis_weight(
-    ray_hit: <a class="struct" href="../../scene/bindings/struct.ResolvedRayHitFull.html">ResolvedRayHitFull</a>, 
     area_pdf: f32, 
-    wi: vec3&lt;f32&gt;, 
+    cos_theta_light: f32, 
     p_brdf: f32, 
     p_nee: f32, 
     ray_t: f32, 

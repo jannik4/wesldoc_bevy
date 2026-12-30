@@ -101,19 +101,20 @@
 
 
 
-<a class="module" href="../../../src/bevy_solari/scene/bindings.html#208-222">Source</a>
+<a class="module" href="../../../src/bevy_solari/scene/bindings.html#214-234">Source</a>
 
 
 <pre class="code-block">
 <code>struct ResolvedRayHitFull {
     world_position: vec3&lt;f32&gt;,
     world_normal: vec3&lt;f32&gt;,
+    vertex_world_normal: vec3&lt;f32&gt;,
     geometric_world_normal: vec3&lt;f32&gt;,
     world_tangent: vec4&lt;f32&gt;,
     uv: vec2&lt;f32&gt;,
     curvature: f32,
     triangle_area: f32,
-    triangle_count: u32,
+    mesh_triangle_count: u32,
     material: <a class="struct" href="../../scene/bindings/struct.ResolvedMaterial.html">ResolvedMaterial</a>,
     double_sided: bool,
     instance_id: u32,
@@ -128,10 +129,17 @@
 
 
 <div style="margin: 8px 0;"><code>world_normal: vec3&lt;f32&gt;</code></div>
+<div class="comment"><p>Shading normal: vertex normals blended across the triangle, with the normal map applied.</p>
+</div>
 
+<div style="margin: 8px 0;"><code>vertex_world_normal: vec3&lt;f32&gt;</code></div>
+<div class="comment"><p>Vertex normals blended across the triangle, without the normal map.</p>
+</div>
 
 <div style="margin: 8px 0;"><code>geometric_world_normal: vec3&lt;f32&gt;</code></div>
-
+<div class="comment"><p>Normal of the triangle itself, ignoring vertex normals and the normal map. Use this for anything that depends on
+the triangle's actual area, e.g. converting between area and solid angle.</p>
+</div>
 
 <div style="margin: 8px 0;"><code>world_tangent: vec4&lt;f32&gt;</code></div>
 
@@ -145,8 +153,9 @@
 <div style="margin: 8px 0;"><code>triangle_area: f32</code></div>
 
 
-<div style="margin: 8px 0;"><code>triangle_count: u32</code></div>
-
+<div style="margin: 8px 0;"><code>mesh_triangle_count: u32</code></div>
+<div class="comment"><p>Number of triangles in the whole mesh.</p>
+</div>
 
 <div style="margin: 8px 0;"><code>material: <a class="struct" href="../../scene/bindings/struct.ResolvedMaterial.html">ResolvedMaterial</a></code></div>
 

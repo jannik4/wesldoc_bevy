@@ -659,127 +659,157 @@
             id="94"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >94</a><span class="syntax-attribute">@<span class="syntax-attribute">if</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant">MATERIAL_OIT_ENABLED</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span></span> <span class="syntax-punctuation syntax-punctuation-bracket">{</span>
+        >94</a>    <span class="syntax-comment syntax-comment-line">// Premultiplied blend modes (`Premultiplied`, `Add`, `Multiply`) have already</span>
 <a
             href="#95"
             id="95"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >95</a>    <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">alpha_mode</span> <span class="syntax-operator">=</span> <span class="syntax-variable">pbr_input</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">material</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">flags</span> <span class="syntax-operator">&amp;</span> <span class="syntax-namespace">pbr_types</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-constant">STANDARD_MATERIAL_FLAGS_ALPHA_MODE_RESERVED_BITS</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >95</a>    <span class="syntax-comment syntax-comment-line">// premultiplied `out.color.rgb` (or expect premultiplied color), so scale all</span>
 <a
             href="#96"
             id="96"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >96</a>    <span class="syntax-keyword syntax-keyword-control syntax-keyword-control-conditional">if</span> <span class="syntax-variable">alpha_mode</span> <span class="syntax-operator">==</span> <span class="syntax-namespace">pbr_types</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-constant">STANDARD_MATERIAL_FLAGS_ALPHA_MODE_BLEND</span> <span class="syntax-punctuation syntax-punctuation-bracket">{</span>
+        >96</a>    <span class="syntax-comment syntax-comment-line">// channels by the depth fade factor to fade smoothly toward the destination.</span>
 <a
             href="#97"
             id="97"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >97</a>        <span class="syntax-comment syntax-comment-line">// The fragments will only be drawn during the oit resolve pass.</span>
+        >97</a><span class="syntax-attribute">@<span class="syntax-attribute">if</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant">FORWARD_DECAL</span> <span class="syntax-operator">&amp;&amp;</span> <span class="syntax-constant">PREMULTIPLY_ALPHA</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span></span>
 <a
             href="#98"
             id="98"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >98</a>        <span class="syntax-function">oit_draw</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">in</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">position</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-function syntax-function-call">vec4</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">out</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">color</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">rgb</span> <span class="syntax-operator">*</span> <span class="syntax-variable">out</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">color</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">a</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">out</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">color</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">a</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >98</a>    <span class="syntax-variable">out</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">color</span> <span class="syntax-operator">*=</span> <span class="syntax-variable">forward_decal_info</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">alpha</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#99"
             id="99"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >99</a>        <span class="syntax-keyword syntax-keyword-control">discard</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >99</a><span class="syntax-attribute">@<span class="syntax-attribute">elif</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant">FORWARD_DECAL</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span></span>
 <a
             href="#100"
             id="100"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >100</a>    <span class="syntax-punctuation syntax-punctuation-bracket">}</span>
+        >100</a>    <span class="syntax-variable">out</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">color</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">a</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">saturate</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">out</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">color</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">a</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span> <span class="syntax-operator">*</span> <span class="syntax-variable">forward_decal_info</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">alpha</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#101"
             id="101"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >101</a>    <span class="syntax-comment syntax-comment-line">// Both `Premultiplied` and `Add` colors are premultiplied in `premultiply_alpha()`</span>
+        >101</a>
 <a
             href="#102"
             id="102"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >102</a>    <span class="syntax-keyword syntax-keyword-control syntax-keyword-control-conditional">if</span> <span class="syntax-variable">alpha_mode</span> <span class="syntax-operator">==</span> <span class="syntax-namespace">pbr_types</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-constant">STANDARD_MATERIAL_FLAGS_ALPHA_MODE_PREMULTIPLIED</span>
+        >102</a><span class="syntax-attribute">@<span class="syntax-attribute">if</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant">MATERIAL_OIT_ENABLED</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span></span> <span class="syntax-punctuation syntax-punctuation-bracket">{</span>
 <a
             href="#103"
             id="103"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >103</a>        <span class="syntax-operator">||</span> <span class="syntax-variable">alpha_mode</span> <span class="syntax-operator">==</span> <span class="syntax-namespace">pbr_types</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-constant">STANDARD_MATERIAL_FLAGS_ALPHA_MODE_ADD</span> <span class="syntax-punctuation syntax-punctuation-bracket">{</span>
+        >103</a>    <span class="syntax-keyword syntax-keyword-storage syntax-keyword-storage-type">let</span> <span class="syntax-variable">alpha_mode</span> <span class="syntax-operator">=</span> <span class="syntax-variable">pbr_input</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">material</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">flags</span> <span class="syntax-operator">&amp;</span> <span class="syntax-namespace">pbr_types</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-constant">STANDARD_MATERIAL_FLAGS_ALPHA_MODE_RESERVED_BITS</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#104"
             id="104"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >104</a>        <span class="syntax-comment syntax-comment-line">// The fragments will only be drawn during the oit resolve pass.</span>
+        >104</a>    <span class="syntax-keyword syntax-keyword-control syntax-keyword-control-conditional">if</span> <span class="syntax-variable">alpha_mode</span> <span class="syntax-operator">==</span> <span class="syntax-namespace">pbr_types</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-constant">STANDARD_MATERIAL_FLAGS_ALPHA_MODE_BLEND</span> <span class="syntax-punctuation syntax-punctuation-bracket">{</span>
 <a
             href="#105"
             id="105"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >105</a>        <span class="syntax-function">oit_draw</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">in</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">position</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">out</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">color</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >105</a>        <span class="syntax-comment syntax-comment-line">// The fragments will only be drawn during the oit resolve pass.</span>
 <a
             href="#106"
             id="106"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >106</a>        <span class="syntax-keyword syntax-keyword-control">discard</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >106</a>        <span class="syntax-function">oit_draw</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">in</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">position</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-function syntax-function-call">vec4</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">out</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">color</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">rgb</span> <span class="syntax-operator">*</span> <span class="syntax-variable">out</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">color</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">a</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">out</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">color</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">a</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#107"
             id="107"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >107</a>    <span class="syntax-punctuation syntax-punctuation-bracket">}</span>
+        >107</a>        <span class="syntax-keyword syntax-keyword-control">discard</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#108"
             id="108"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >108</a><span class="syntax-punctuation syntax-punctuation-bracket">}</span>
+        >108</a>    <span class="syntax-punctuation syntax-punctuation-bracket">}</span>
 <a
             href="#109"
             id="109"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >109</a>
+        >109</a>    <span class="syntax-comment syntax-comment-line">// Both `Premultiplied` and `Add` colors are premultiplied in `premultiply_alpha()`</span>
 <a
             href="#110"
             id="110"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >110</a><span class="syntax-attribute">@<span class="syntax-attribute">if</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-constant">FORWARD_DECAL</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span></span>
+        >110</a>    <span class="syntax-keyword syntax-keyword-control syntax-keyword-control-conditional">if</span> <span class="syntax-variable">alpha_mode</span> <span class="syntax-operator">==</span> <span class="syntax-namespace">pbr_types</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-constant">STANDARD_MATERIAL_FLAGS_ALPHA_MODE_PREMULTIPLIED</span>
 <a
             href="#111"
             id="111"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >111</a>        <span class="syntax-variable">out</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">color</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">a</span> <span class="syntax-operator">=</span> <span class="syntax-function syntax-function-call">min</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">forward_decal_info</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">alpha</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">out</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">color</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">a</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >111</a>        <span class="syntax-operator">||</span> <span class="syntax-variable">alpha_mode</span> <span class="syntax-operator">==</span> <span class="syntax-namespace">pbr_types</span><span class="syntax-punctuation syntax-punctuation-delimiter">::</span><span class="syntax-constant">STANDARD_MATERIAL_FLAGS_ALPHA_MODE_ADD</span> <span class="syntax-punctuation syntax-punctuation-bracket">{</span>
 <a
             href="#112"
             id="112"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >112</a>
+        >112</a>        <span class="syntax-comment syntax-comment-line">// The fragments will only be drawn during the oit resolve pass.</span>
 <a
             href="#113"
             id="113"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >113</a>        <span class="syntax-keyword syntax-keyword-control syntax-keyword-control-return">return</span> <span class="syntax-variable">out</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+        >113</a>        <span class="syntax-function">oit_draw</span><span class="syntax-punctuation syntax-punctuation-bracket">(</span><span class="syntax-variable">in</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">position</span><span class="syntax-punctuation syntax-punctuation-delimiter">,</span> <span class="syntax-variable">out</span><span class="syntax-punctuation syntax-punctuation-delimiter">.</span><span class="syntax-variable syntax-variable-other syntax-variable-other-member">color</span><span class="syntax-punctuation syntax-punctuation-bracket">)</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
 <a
             href="#114"
             id="114"
             class="line-number line-number-digits-3"
             data-nosnippet
-        >114</a><span class="syntax-punctuation syntax-punctuation-bracket">}</span></code>
+        >114</a>        <span class="syntax-keyword syntax-keyword-control">discard</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+<a
+            href="#115"
+            id="115"
+            class="line-number line-number-digits-3"
+            data-nosnippet
+        >115</a>    <span class="syntax-punctuation syntax-punctuation-bracket">}</span>
+<a
+            href="#116"
+            id="116"
+            class="line-number line-number-digits-3"
+            data-nosnippet
+        >116</a><span class="syntax-punctuation syntax-punctuation-bracket">}</span>
+<a
+            href="#117"
+            id="117"
+            class="line-number line-number-digits-3"
+            data-nosnippet
+        >117</a>
+<a
+            href="#118"
+            id="118"
+            class="line-number line-number-digits-3"
+            data-nosnippet
+        >118</a>    <span class="syntax-keyword syntax-keyword-control syntax-keyword-control-return">return</span> <span class="syntax-variable">out</span><span class="syntax-punctuation syntax-punctuation-delimiter">;</span>
+<a
+            href="#119"
+            id="119"
+            class="line-number line-number-digits-3"
+            data-nosnippet
+        >119</a><span class="syntax-punctuation syntax-punctuation-bracket">}</span></code>
 </pre>
 
         </div>

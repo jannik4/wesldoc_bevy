@@ -101,7 +101,7 @@
 
 
 
-<a class="module" href="../../src/bevy_ui_render/ui.html#20-33">Source</a>
+<a class="module" href="../../src/bevy_ui_render/ui.html#20-36">Source</a>
 
 
 <pre class="code-block">
@@ -122,6 +122,8 @@
     border: vec4&lt;f32&gt;,
     @location(7)
     point: vec2&lt;f32&gt;,
+    @location(8)
+    inside: vec2&lt;f32&gt;,
     @builtin(position)
     position: vec4&lt;f32&gt;
 }</code>
@@ -152,6 +154,11 @@
 
 <div style="margin: 8px 0;"><code>@location(7) point: vec2&lt;f32&gt;</code></div>
 <div class="comment"><p>Position relative to the center of the rectangle.</p>
+</div>
+
+<div style="margin: 8px 0;"><code>@location(8) inside: vec2&lt;f32&gt;</code></div>
+<div class="comment"><p>Position relative to the center of the rectangle, scaled so the rectangle's interior, away
+from its rounded corners and border, spans -1 to 1 on both axes. Set to 2.0 otherwise.</p>
 </div>
 
 <div style="margin: 8px 0;"><code>@builtin(position) position: vec4&lt;f32&gt;</code></div>

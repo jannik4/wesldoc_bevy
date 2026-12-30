@@ -226,9 +226,8 @@
             
         </div>
         <div>
-            <div class="comment-inline"><p>Bounce 0 only. The brdf<em>cos at x1 is applied at shade time, so move it from the throughput into x1_brdf.
-This leaves 1/pdf in the throughput (or 1/specular_weight for mirrors, avoiding the 1/INF = 0 that would
-kill mirror GI). Later bounces keep the full brdf</em>cos/pdf for L_at_reconnection.</p>
+            <div class="comment-inline"><p>Bounce 0 only. Splits the throughput (brdf<em>cos/pdf) into two parts: brdf</em>cos goes in x1_brdf, and 1/pdf stays in
+throughput_past_first_hit. That way, when another pixel reuses the path, it can replace x1_brdf with its own.</p>
 </div>
         </div>
     </li>
